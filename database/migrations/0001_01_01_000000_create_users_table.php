@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('username')->nullable()->unique();
             $table->string('nomorHp', 15)->nullable()->unique();
             $table->string('password');
-            $table->boolean('mustChanePassword')->default(false);
+            $table->boolean('mustChangePassword')->default(false);
             $table->rememberToken();
             $table->timestamps();
         });
