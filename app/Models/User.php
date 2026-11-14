@@ -14,19 +14,49 @@ use Illuminate\Notifications\Notifiable;
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
+    protected $primaryKey = 'id_user';
+
+    protected $fillable = [
+        'role',
+        'username',
+        'nomorHp',
+        'password',
+        'mustChangePassword',
+    ];
+
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    protected function cacts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'mustChangePassword' => 'bool',
         ];
     }
+
+    // Relasi: Satu User dapat memiliki banyak Pesanan
+    public function pesanan()
+    {
+        return $this->hasMany(Pesanan::class, 'id_user', 'id_user');
+    }
+
+    // Helper pengecekan role
+    public function isManajer(): bool
+    {
+        return $this->role == 'Manajer';
+    }
+
+    public function isKasir(): bool
+    {
+        return $this->role == 'Kasir';
+    }
+    
+
+    
+   
 }

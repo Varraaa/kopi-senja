@@ -17,15 +17,16 @@ class CekRole
     {
         $user = $request->user();
 
-        // cek sesi login: jika belum login
+        // pastikan sesi login aktif
         if (!user) {
-            if ($request->expectsJson() || $request->is('api/*')) {
-                return response()->json([
-                    'status' => 'error',
-                    'message' => 'Sesi berakhir atau tidak terautentikasi. Silakan login kembali.',
-                ], 401);
-            }
-            
+            return redirect()->route('login')
+            ->with('error', 'Silahkan login terlebih dahulu');
         }
+
+        
+
+
+
+        
     }
 }
