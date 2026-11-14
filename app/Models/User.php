@@ -15,6 +15,7 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
+    protected $table = 'user';
     protected $primaryKey = 'id_user';
 
     protected $fillable = [
@@ -30,7 +31,7 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    protected function cacts(): array
+    protected function casts(): array
     {
         return [
             'password' => 'hashed',
