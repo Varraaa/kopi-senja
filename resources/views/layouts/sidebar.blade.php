@@ -11,24 +11,6 @@
 
 <body class="bg-gray-50 antialiased text-gray-800">
 
-    <!-- Tombol Hamburger Mobile -->
-    <div class="sm:hidden flex items-center justify-between bg-white border-b border-gray-200 px-4 py-3">
-        <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-gray-900 flex items-center justify-center p-1.5">
-                <img src="{{ asset('images/Logo-Kafe.png') }}" alt="Logo" class="w-full h-full object-contain">
-            </div>
-            <span class="font-bold text-gray-900 text-sm">Kedai Kopi Senja</span>
-        </div>
-        <button data-drawer-target="sidebar-kafe" data-drawer-toggle="sidebar-kafe" aria-controls="sidebar-kafe"
-            type="button" class="inline-flex items-center p-2 text-sm text-gray-500 rounded-lg hover:bg-gray-100">
-            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-                <path clip-rule="evenodd" fill-rule="evenodd"
-                    d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 10.5a.75.75 0 01.75-.75h7.5a.75.75 0 010 1.5h-7.5a.75.75 0 01-.75-.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10z">
-                </path>
-            </svg>
-        </button>
-    </div>
-
     <!-- Sidebar -->
     <aside id="sidebar-kafe"
         class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full sm:translate-x-0 bg-white border-r border-gray-200 flex flex-col justify-between"
@@ -38,7 +20,7 @@
             <a href="{{ Auth::user()->role === 'Manajer' ? route('manajer.dashboard') : route('kasir.dashboard') }}"
                 class="flex items-center gap-3 px-2 mb-7">
                 <div class="w-9 h-9 rounded-lg bg-gray-900 flex items-center justify-center p-1.5 shrink-0">
-                    <img src="{{ asset('images/Logo-Kafe.png') }}" alt="Logo Kedai Kopi Senja"
+                    <img src="{{ asset('images/Logo-Kafe-putih.png') }}" alt="Logo Kedai Kopi Senja"
                         class="w-full h-full object-contain">
                 </div>
                 <span class="text-base font-bold tracking-tight text-gray-900">Kedai Kopi Senja</span>
@@ -138,7 +120,7 @@
             @endif
         </div>
 
-        <!-- Bagian Bawah: Profil, Ganti Password & Keluar -->
+        <!-- Profil, Ganti Password, logout -->
         <div class="p-4 bg-gray-100/80 border-t border-gray-200 space-y-2.5">
             <div class="flex items-center gap-3 px-1 mb-3">
                 <div class="w-9 h-9 rounded-full bg-gray-900 text-white flex items-center justify-center shrink-0">
