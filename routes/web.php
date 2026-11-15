@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Manajer\SupplierController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -36,6 +37,7 @@ Route::middleware('auth')->group(function () {
     // Area Manajer
     Route::middleware('role:Manajer')->prefix('manajer')->name('manajer.')->group(function () {
         Route::get('/dashboard', fn () => 'Dashboard Manajer (' . Auth::user()->username . ')')->name('dashboard');
+        Route::post('/harga-supplier/sinkron', [SupplierController::class, 'sinkron'])->name('supplier.sinkron');
     });
 
     // Area Kasir

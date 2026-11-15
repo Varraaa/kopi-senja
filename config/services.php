@@ -14,6 +14,13 @@ return [
     |
     */
 
+    'supplier' => [
+        'url'     => env('SUPPLIER_BASE_URL'),
+        'key'     => env('SUPPLIER_API_KEY'),
+        'header'  => env('SUPPLIER_API_KEY_HEADER', 'X-API-Key'),
+        'timeout' => (int) env('SUPPLIER_TIMEOUT', 5),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
