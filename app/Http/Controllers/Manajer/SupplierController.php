@@ -7,13 +7,13 @@ use App\Services\HargaSupplierService;
 
 class SupplierController extends Controller
 {
-    // Tombol "Sinkronkan Harga Supplier"
+    // Button sinkron harga supplier
     public function sinkron(HargaSupplierService $service)
     {
         $hasil = $service->sinkron();
 
         return back()->with([
-            'supplier_status' => $hasil['status'],   // 'berhasil' atau 'fallback'
+            'supplier_status' => $hasil['status'],   // berhasil atau fallback
             'supplier_pesan'  => $hasil['pesan'],
         ]);
     }

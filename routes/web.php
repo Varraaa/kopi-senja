@@ -44,4 +44,4 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:Kasir')->prefix('kasir')->name('kasir.')->group(function () {
         Route::get('/dashboard', fn () => view('kasir.dashboard'))->name('dashboard');
     });
-});
+}); 
