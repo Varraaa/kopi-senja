@@ -4,9 +4,11 @@
 
 Sistem ini dipakai untuk 3 peran:
 
-**Kasir** = Membuat pesanan, mengubah status, membatalkan pesanan (hanya untuk pesanan berstatus Baru), melihat daftar menu (tanpa resep, HPP, margin), ddan mereset password pelanggan.
-**Manajer** = Mengelola menu (termasuk menonaktifkan), resep, bahan, batas minimum, stok masuk, serta melihat laporan, HPP, dan margin.
-**Pelanggan** = Mendaftar sendiri, memesan dengan memilih nomor meja, memantau status dan struk pesanannya sendiri
+| Peran | Platform | Tugas |
+|---|---|---|
+| **Kasir** | Web | Membuat pesanan, mengubah status, membatalkan pesanan (hanya saat Baru), melihat daftar menu (tanpa resep, HPP, margin), mereset password pelanggan |
+| **Manajer** | Web | Mengelola menu (termasuk menonaktifkan), resep, bahan, batas minimum, stok masuk, serta melihat laporan, HPP, dan margin |
+| **Pelanggan** | APK Android | Mendaftar sendiri, memesan dengan memilih nomor meja, memantau status dan struk pesanannya sendiri |
 
 Alur kerja yang dibangun:
 1. Manajer mengatur bahan, menu, dan resep (takaran per bahan).
