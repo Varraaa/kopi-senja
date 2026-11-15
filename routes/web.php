@@ -36,12 +36,12 @@ Route::middleware('auth')->group(function () {
 
     // Area Manajer
     Route::middleware('role:Manajer')->prefix('manajer')->name('manajer.')->group(function () {
-        Route::get('/dashboard', fn () => 'Dashboard Manajer (' . Auth::user()->username . ')')->name('dashboard');
+        Route::get('/dashboard', fn () => view('manajer.dashboard'))->name('dashboard');
         Route::post('/harga-supplier/sinkron', [SupplierController::class, 'sinkron'])->name('supplier.sinkron');
     });
 
     // Area Kasir
     Route::middleware('role:Kasir')->prefix('kasir')->name('kasir.')->group(function () {
-        Route::get('/dashboard', fn () => 'Dashboard Kasir (' . Auth::user()->username . ')')->name('dashboard');
+        Route::get('/dashboard', fn () => view('kasir.dashboard'))->name('dashboard');
     });
 });
