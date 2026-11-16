@@ -8,6 +8,7 @@ class Menu extends Model
 {
     protected $table = 'menu';
     protected $primaryKey = 'id_menu';
+    public $timestamps = false;
 
     protected $fillable = [
         'nama',
@@ -62,6 +63,26 @@ class Menu extends Model
         }
         return false;
     }
+
+    
+    // Mengecek apakah menu aktif, memiliki resep, dan seluruh stok bahannya mencukupi minimal 1 porsi
+     
+    public function isTersedia(): bool
+    {
+        if (! $this->aktif || $this->resep->isEmpty()) {
+            return false;
+        }
+
+        foreach ($this->resep as $item) {
+            if (! $item->bahan || $item->bahan->stok < $item->takaran) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+
 
     public function bisaDipesan(): bool
     {

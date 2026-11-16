@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Manajer\MenuController;
 use App\Http\Controllers\Manajer\SupplierController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -26,22 +27,30 @@ Route::middleware('guest')->controller(AuthController::class)->group(function ()
 
 // Rute wajib login (hak akses berhasil login)
 Route::middleware('auth')->group(function () {
-
+    // BERLAKU UNTUK MANAJER & KASIR
     // Logout dan ganti password
     Route::controller(AuthController::class)->group(function () {
         Route::post('/logout', 'logout')->name('logout');
-        Route::get('/ganti-password', 'showChangePassword')->name('password.change.form');
-        Route::post('/ganti-password', 'updatePassword')->name('password.change.update');
+        Route::get('/ganti-password', [AuthController::class, ''])->name('password.change.form');
+        Route::post('/ganti-password', [AuthController::class, ''])->name('password.change.update');
     });
 
     // Area Manajer
     Route::middleware('role:Manajer')->prefix('manajer')->name('manajer.')->group(function () {
-        Route::get('/dashboard', fn () => view('manajer.dashboard'))->name('dashboard');
+        // DASHBOARD
+        Route::get('/dashboard', fn() => view('manajer.dashboard'))->name('dashboard');
         Route::post('/harga-supplier/sinkron', [SupplierController::class, 'sinkron'])->name('supplier.sinkron');
+
+        // Menu dan resep
+        Route::get('/menu', [MenuController::class, 'index'])->name('menu.index');
+        Route::post('/menu', [MenuController::class, 'store'])->name('menu.store');
+        Route::put('/menu/{menu}', [MenuController::class, 'update'])->name('menu.update');
+        Route::post('/menu/{menu}/resep', [MenuController::class, 'simpanResep'])->name('menu.resep.simpan');
+        Route::delete('/menu/{menu}/resep/{bahan}', [MenuController::class, 'hapusResep'])->name('menu.resep.hapus');
     });
 
     // Area Kasir
     Route::middleware('role:Kasir')->prefix('kasir')->name('kasir.')->group(function () {
-        Route::get('/dashboard', fn () => view('kasir.dashboard'))->name('dashboard');
+        Route::get('/dashboard', fn() => view('kasir.dashboard'))->name('dashboard');
     });
-}); 
+});
