@@ -36,9 +36,9 @@
 @endphp
 
 @section('content')
-<div class="p-4 sm:p-6 lg:p-8">
+<div class="p-4 sm:p-6 lg:p-2">
 
-    {{-- Judul + tombol --}}
+    {{-- Judul + tombol  --}}
     <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
             <h1 class="text-2xl font-bold text-gray-900">Menu &amp; Resep</h1>
@@ -78,7 +78,7 @@
 
     <div class="grid grid-cols-1 gap-6 xl:grid-cols-5">
 
-        {{-- ================= KIRI: daftar menu ================= --}}
+        {{-- daftar menu --}}
         <div class="xl:col-span-3">
 
             {{-- Pencarian + filter --}}
@@ -191,7 +191,7 @@
             </div>
         </div>
 
-        {{-- ================= KANAN: detail + resep ================= --}}
+        {{-- detail + resep --}}
         <div class="space-y-6 xl:col-span-2">
             @if ($dipilih)
                 @php
@@ -240,7 +240,7 @@
                             </div>
                         </div>
 
-                        {{-- Switch Menu Aktif (gaya Flowbite toggle) --}}
+                        {{-- Switch Menu Aktif --}}
                         <label
                             class="flex cursor-pointer items-center justify-between gap-4 rounded-lg bg-gray-50 p-3">
                             <span>
@@ -428,7 +428,7 @@
     </div>
 </div>
 
-{{-- ================= MODAL: Tambah Menu ================= --}}
+{{--  MODAL: Tambah Menu --}}
 <div id="modalTambah" class="fixed inset-0 z-50 hidden items-center justify-center bg-gray-900/50 p-4"
     aria-hidden="true">
     <div class="w-full max-w-md rounded-xl bg-white shadow-xl">
@@ -460,7 +460,7 @@
                     <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
                 @enderror
             </div>
-            <p class="text-xs text-gray-500">Menu baru langsung aktif. Isi resepnya setelah disimpan; menu tanpa resep
+            <p class="text-xs text-gray-500">Menu baru langsung aktif. Isi resepnya setelah disimpan, menu tanpa resep
                 belum dapat dipesan.</p>
 
             <div class="flex justify-end gap-2 pt-1">

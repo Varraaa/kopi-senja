@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Manajer\BahanController;
 use App\Http\Controllers\Manajer\MenuController;
 use App\Http\Controllers\Manajer\SupplierController;
 use Illuminate\Support\Facades\Auth;
@@ -47,6 +48,11 @@ Route::middleware('auth')->group(function () {
         Route::put('/menu/{menu}', [MenuController::class, 'update'])->name('menu.update');
         Route::post('/menu/{menu}/resep', [MenuController::class, 'simpanResep'])->name('menu.resep.simpan');
         Route::delete('/menu/{menu}/resep/{bahan}', [MenuController::class, 'hapusResep'])->name('menu.resep.hapus');
+
+        // Bahan baku & batas minimum
+        Route::get('/bahan', [BahanController::class, 'index'])->name('bahan.index');
+        Route::post('/bahan', [BahanController::class, 'store'])->name('bahan.store');
+        Route::patch('/bahan/{id}/batas-minimum', [BahanController::class, 'updateBatasMinimum'])->name('bahan.batas-minimum');
     });
 
     // Area Kasir

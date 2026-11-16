@@ -7,9 +7,6 @@
     <!-- Breadcrumb & Header -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-            <nav class="text-[11px] font-semibold tracking-wider text-gray-400 uppercase mb-1">
-                INVENTARIS &gt; <span class="text-gray-800">BAHAN BAKU</span>
-            </nav>
             <h1 class="text-2xl font-bold tracking-tight text-gray-900">Kelola Bahan Baku &amp; Batas Minimum</h1>
             <p class="text-sm text-gray-500 mt-1">Konfigurasi master bahan baku operasional bar dan ambang peringatan restok otomatis.</p>
         </div>
@@ -19,15 +16,7 @@
         </button>
     </div>
 
-    <!-- Banner Status Harga Supplier -->
     <div class="bg-white p-4 rounded-xl border border-gray-200/90 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-            <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1 rounded-full shrink-0">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                <span>Harga dari Supplier</span>
-            </span>
-            <p class="text-xs text-gray-600">Harga bahan terhubung otomatis dengan katalog supplier mitra aktif per {{ $tanggalHarga ?? '03 Nov 2026' }}.</p>
-        </div>
         <span class="text-[11px] text-gray-400 flex items-center gap-1.5 shrink-0">
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
@@ -77,7 +66,6 @@
         <div class="p-4 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
                 <span class="text-sm font-bold text-gray-900">Daftar Bahan Baku</span>
-                <span class="text-xs text-gray-400 ml-1">(Tampilan Manajer)</span>
             </div>
             <div class="relative w-full sm:w-64">
                 <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
@@ -179,7 +167,7 @@
     </div>
 </div>
 
-<!-- Modal Flowbite: Tambah Bahan Baru -->
+<!-- Tambah Bahan Baru -->
 <div id="modal-tambah-bahan" tabindex="-1" aria-hidden="true" class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
     <div class="relative p-4 w-full max-w-md max-h-full">
         <div class="relative bg-white rounded-xl shadow-lg border border-gray-200">
