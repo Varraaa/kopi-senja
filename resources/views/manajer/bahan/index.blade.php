@@ -117,11 +117,11 @@
                             <td class="px-4 py-3.5 text-center">
                                 @if($menipis)
                                     <span class="inline-flex items-center gap-1 bg-red-50 text-red-600 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> Menipis
+                                        <span>Menipis</span> 
                                     </span>
                                 @else
                                     <span class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Normal
+                                        <span>Normal</span> 
                                     </span>
                                 @endif
                             </td>

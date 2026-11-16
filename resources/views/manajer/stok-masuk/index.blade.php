@@ -4,12 +4,9 @@
 
 @section('content')
 <div class="max-w-7xl mx-auto space-y-6">
-    <!-- Breadcrumb, Judul & 2 Kartu Status Atas -->
+    <!-- Judul & 2 Kartu Status Atas -->
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-            <nav class="text-[11px] font-semibold tracking-wider text-gray-400 uppercase mb-1">
-                INVENTARIS &gt; <span class="text-gray-800">STOK MASUK</span>
-            </nav>
             <h1 class="text-2xl font-bold tracking-tight text-gray-900">Pencatatan Stok Masuk</h1>
             <p class="text-sm text-gray-500 mt-1">Catat penerimaan dan pembelian bahan baku dari supplier untuk memperbarui stok operasional secara akurat.</p>
         </div>
@@ -37,7 +34,7 @@
         </div>
     </div>
 
-    <!-- Alert Sukses Dismissible Flowbite -->
+    <!-- Alert Sukses Dismissible -->
     @if (session('stok_sukses'))
         <div id="alert-stok" class="flex items-start p-4 text-emerald-800 rounded-xl bg-emerald-50 border border-emerald-200" role="alert">
             <svg class="shrink-0 w-4 h-4 mt-0.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -57,7 +54,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
         <!-- Kiri (7 Kolom): Catat Pembelian Bahan -->
-        <div class="lg:col-span-7 bg-white p-6 rounded-xl border border-gray-200/90 shadow-2xs">
+        <div class="lg:col-span-12 bg-white p-6 rounded-xl border border-gray-200/90 shadow-2xs">
             <div class="flex items-start justify-between gap-2 mb-5">
                 <div>
                     <h2 class="text-base font-bold text-gray-900 flex items-center gap-2">
@@ -118,9 +115,6 @@
                             g
                         </span>
                     </div>
-                    <p class="text-[11px] text-gray-500 mt-1.5">
-                        Satuan dasar: <strong id="info-satuan">g</strong> &bull; Stok saat ini: <strong id="info-stok-sekarang">450 g</strong>
-                    </p>
                 </div>
 
                 <!-- Tombol Reset & Simpan -->
@@ -133,51 +127,6 @@
                     </button>
                 </div>
             </form>
-        </div>
-
-        <!-- Kanan (5 Kolom): Proyeksi Inventaris (Live Calculation) -->
-        <div class="lg:col-span-5 bg-white p-6 rounded-xl border border-gray-200/90 shadow-2xs space-y-5">
-            <div class="flex items-center justify-between">
-                <h2 class="text-sm font-bold text-gray-900 flex items-center gap-2">
-                    <svg class="w-4 h-4 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" /></svg>
-                    <span>Proyeksi Inventaris</span>
-                </h2>
-                <span class="text-[11px] text-gray-400">Kalkulasi Otomatis</span>
-            </div>
-
-            <!-- Box Bahan Terpilih -->
-            <div class="p-3.5 rounded-xl bg-gray-100/80 flex items-center gap-3">
-                <div class="w-10 h-10 rounded-lg bg-white border border-gray-200 flex items-center justify-center text-gray-700 shrink-0">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg>
-                </div>
-                <div>
-                    <p id="proyeksi-nama" class="text-xs font-bold text-gray-900">Biji Kopi Arabika</p>
-                    <p id="proyeksi-sku" class="text-[11px] text-gray-500 mt-0.5">SKU: RAW-BKA-01</p>
-                </div>
-            </div>
-
-            <!-- Rincian Perhitungan -->
-            <div class="space-y-3 text-xs border-b border-gray-100 pb-4">
-                <div class="flex items-center justify-between">
-                    <span class="text-gray-500">Stok Fisik Saat Ini</span>
-                    <span id="proyeksi-stok-lama" class="font-bold text-gray-900">450 g</span>
-                </div>
-                <div class="flex items-center justify-between">
-                    <span class="text-emerald-600 font-medium">+ Kuantitas Diterima</span>
-                    <span id="proyeksi-tambah" class="font-bold text-emerald-600">+2.000 g</span>
-                </div>
-            </div>
-
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-gray-900">Estimasi Total Stok Baru</span>
-                <span id="proyeksi-total" class="text-base font-extrabold text-gray-900">2.450 g</span>
-            </div>
-
-            <!-- Catatan Otorisasi -->
-            <div class="p-3.5 rounded-lg bg-gray-100/80 flex items-start gap-2.5 text-[11px] text-gray-500 leading-relaxed">
-                <svg class="w-4 h-4 text-gray-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" /></svg>
-                <span>Setiap entri penerimaan diverifikasi otomatis oleh otorisasi Manajer dan langsung memperbarui ketersediaan resep minuman pada sistem kasir.</span>
-            </div>
         </div>
     </div>
 
@@ -235,7 +184,7 @@
                             </td>
                             <td class="px-5 py-3.5 text-right">
                                 <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 text-[11px] font-semibold px-3 py-1 rounded-full">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Selesai / Terverifikasi
+                                    <span>Selesai / Terverifikasi</span> 
                                 </span>
                             </td>
                         </tr>

@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Manajer\BahanController;
 use App\Http\Controllers\Manajer\MenuController;
 use App\Http\Controllers\Manajer\SupplierController;
+use App\Http\Controllers\Manajer\StokMasukController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -32,8 +33,8 @@ Route::middleware('auth')->group(function () {
     // Logout dan ganti password
     Route::controller(AuthController::class)->group(function () {
         Route::post('/logout', 'logout')->name('logout');
-        Route::get('/ganti-password', [AuthController::class, ''])->name('password.change.form');
-        Route::post('/ganti-password', [AuthController::class, ''])->name('password.change.update');
+        Route::get('/ganti-password', [AuthController::class, 'showChangePassword'])->name('password.change.form');
+        Route::post('/ganti-password', [AuthController::class, 'updatePassword'])->name('password.change.update');
     });
 
     // Area Manajer
@@ -53,6 +54,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/bahan', [BahanController::class, 'index'])->name('bahan.index');
         Route::post('/bahan', [BahanController::class, 'store'])->name('bahan.store');
         Route::patch('/bahan/{id}/batas-minimum', [BahanController::class, 'updateBatasMinimum'])->name('bahan.batas-minimum');
+
+        // Stok Masuk
+        Route::get('/stok-masuk', [StokMasukController::class, 'index'])->name('stok-masuk.index');
+        Route::post('/stok-masuk', [StokMasukController::class, 'store'])->name('stok-masuk.store');
     });
 
     // Area Kasir

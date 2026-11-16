@@ -8,6 +8,7 @@ class StokMasuk extends Model
 {
     protected $table = 'stok_masuk';
     protected $primaryKey = 'id_stok_masuk';
+    public $timestamps = false;
 
     protected $fillable = [
         'id_bahan',
