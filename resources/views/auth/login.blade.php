@@ -70,6 +70,7 @@
                         <button type="button" onclick="togglePassword()"
                             aria-label="Tampilkan atau sembunyikan kata sandi"
                             class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500 hover:text-gray-700 cursor-pointer">
+                            
                             <!-- Ikon Mata Terbuka -->
                             <svg id="eye-open" class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
                                 fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -78,6 +79,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                             </svg>
+
                             <!-- Ikon Mata Tertutup -->
                             <svg id="eye-closed" class="w-4 h-4 hidden" aria-hidden="true"
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"

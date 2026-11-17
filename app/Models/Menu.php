@@ -82,8 +82,6 @@ class Menu extends Model
         return true;
     }
 
-
-
     public function bisaDipesan(): bool
     {
         return $this->aktif && $this->resep->isNotEmpty() && !$this->isHabis();

@@ -126,10 +126,4 @@ class MenuController extends Controller
 
         return back()->with('berhasil', "{$bahan->nama} dihapus dari resep.");
     }
-
-
-
-
-
-
 }
