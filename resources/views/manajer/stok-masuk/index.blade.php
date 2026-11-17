@@ -4,198 +4,186 @@
 
 @section('content')
 <div class="max-w-7xl mx-auto space-y-6">
-    <!-- Judul & 2 Kartu Status Atas -->
-    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <!-- Header Halaman -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
             <h1 class="text-2xl font-bold tracking-tight text-gray-900">Pencatatan Stok Masuk</h1>
-            <p class="text-sm text-gray-500 mt-1">Catat penerimaan dan pembelian bahan baku dari supplier untuk memperbarui stok operasional secara akurat.</p>
+            <p class="text-sm text-gray-500 mt-1">Catat penerimaan pembelian bahan baku dari supplier untuk menambah saldo inventaris secara otomatis.</p>
         </div>
-
-        <div class="flex flex-wrap items-center gap-3">
-            <div class="bg-white px-4 py-2.5 rounded-xl border border-gray-200 flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center text-gray-700">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" /></svg>
-                </div>
-                <div>
-                    <p class="text-[10px] font-medium text-gray-400">Total Masuk Hari Ini</p>
-                    <p class="text-xs font-bold text-gray-900">{{ $masukHariIni ?? 4 }} Penerimaan</p>
-                </div>
-            </div>
-
-            <div class="bg-white px-4 py-2.5 rounded-xl border border-gray-200 flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center text-gray-700">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" /></svg>
-                </div>
-                <div>
-                    <p class="text-[10px] font-medium text-gray-400">Role Otorisasi</p>
-                    <p class="text-xs font-bold text-gray-900">Manajer Outlet</p>
-                </div>
-            </div>
+        <div class="inline-flex items-center gap-2.5 bg-white border border-gray-200/90 px-4 py-2.5 rounded-xl shadow-2xs self-start sm:self-auto">
+            <span class="text-xs font-medium text-gray-500">Total Masuk Hari Ini:</span>
+            <span class="text-sm font-bold text-gray-900">{{ $masukHariIni ?? 0 }} Transaksi</span>
         </div>
     </div>
 
-    <!-- Alert Sukses Dismissible -->
-    @if (session('stok_sukses'))
-        <div id="alert-stok" class="flex items-start p-4 text-emerald-800 rounded-xl bg-emerald-50 border border-emerald-200" role="alert">
-            <svg class="shrink-0 w-4 h-4 mt-0.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <!-- Alert Notifikasi Sukses -->
+    @if(session('stok_sukses'))
+        <div class="flex items-start gap-3 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm" role="alert">
+            <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
             </svg>
-            <div class="ms-3 text-xs leading-relaxed">
-                <p class="font-bold text-emerald-900">Stok Berhasil Ditambahkan</p>
-                <p class="mt-0.5">{!! session('stok_sukses') !!}</p>
+            <div>
+                <p class="font-bold">Stok Berhasil Ditambahkan</p>
+                <p class="text-xs text-emerald-700 mt-0.5">{!! session('stok_sukses') !!}</p>
             </div>
-            <button type="button" data-dismiss-target="#alert-stok" aria-label="Close" class="ms-auto -mx-1.5 -my-1.5 text-emerald-600 rounded-lg p-1.5 hover:bg-emerald-100 inline-flex items-center justify-center h-7 w-7 cursor-pointer">
-                ✕
-            </button>
         </div>
     @endif
 
-    <!-- Grid 2 Kolom: Form Pembelian Bahan & Proyeksi Inventaris -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        
-        <!-- Kiri (7 Kolom): Catat Pembelian Bahan -->
-        <div class="lg:col-span-12 bg-white p-6 rounded-xl border border-gray-200/90 shadow-2xs">
-            <div class="flex items-start justify-between gap-2 mb-5">
-                <div>
-                    <h2 class="text-base font-bold text-gray-900 flex items-center gap-2">
-                        <span class="w-5 h-5 rounded border border-gray-300 flex items-center justify-center text-xs">+</span>
-                        <span>Catat Pembelian Bahan</span>
-                    </h2>
-                    <p class="text-xs text-gray-500 mt-0.5">Tambahkan kuantitas bahan yang baru diterima ke inventaris aktif.</p>
-                </div>
-                <span class="bg-gray-100 text-gray-600 text-[11px] font-semibold px-2.5 py-1 rounded-md">Mode Input Cepat</span>
+    <!-- Alert Validasi Error -->
+    @if($errors->any())
+        <div class="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm" role="alert">
+            <p class="font-bold mb-1">Periksa Kembali Input Anda:</p>
+            <ul class="list-disc list-inside text-xs space-y-0.5 text-red-700">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <!-- Grid Utama: Form Input & Proyeksi Inventaris -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Kartu Form Pencatatan Stok Masuk -->
+        <div class="lg:col-span-2 bg-white p-6 rounded-xl border border-gray-200/90 shadow-2xs">
+            <div class="mb-5">
+                <h2 class="text-base font-bold text-gray-900">Form Penerimaan Bahan Baku</h2>
+                <p class="text-xs text-gray-500 mt-0.5">Satuan takaran terkunci otomatis mengikuti satuan dasar bahan (g, ml, atau pcs).</p>
             </div>
 
-            <form action="{{ Route::has('manajer.stok-masuk.store') ? route('manajer.stok-masuk.store') : '#' }}" method="POST" id="form-stok-masuk" class="space-y-4">
+            <form action="{{ route('manajer.stok-masuk.store') }}" method="POST" class="space-y-5">
                 @csrf
 
-                <!-- Tanggal Pembelian -->
-                <div>
-                    <div class="flex items-center justify-between mb-1.5">
-                        <label class="text-xs font-bold text-gray-800">Tanggal Pembelian &amp; Penerimaan</label>
-                        <span class="text-[11px] text-gray-400">Wajib diisi</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Tanggal Pembelian & Penerimaan -->
+                    <div>
+                        <label for="tanggal" class="block mb-1.5 text-xs font-semibold text-gray-700">Tanggal Pembelian &amp; Penerimaan</label>
+                        <input type="datetime-local" id="tanggal" name="tanggal" required
+                               value="{{ old('tanggal', now()->format('Y-m-d\TH:i')) }}"
+                               class="bg-gray-50 border border-gray-200 text-gray-900 text-sm rounded-lg focus:ring-gray-800 focus:border-gray-800 block w-full p-2.5">
                     </div>
-                    <input type="datetime-local" name="tanggal" value="{{ now()->format('Y-m-d\TH:i') }}" required
-                           class="bg-gray-100 border-0 text-gray-900 text-xs font-semibold rounded-lg focus:ring-2 focus:ring-gray-800 block w-full px-3.5 py-2.5">
+
+                    <!-- Pilih Bahan Baku -->
+                    <div>
+                        <label for="id_bahan" class="block mb-1.5 text-xs font-semibold text-gray-700">Pilih Bahan Baku</label>
+                        <select id="id_bahan" name="id_bahan" required
+                                class="bg-gray-50 border border-gray-200 text-gray-900 text-sm rounded-lg focus:ring-gray-800 focus:border-gray-800 block w-full p-2.5">
+                            <option value="" data-satuan="-" data-stok="0" data-nama="Belum ada bahan dipilih">-- Pilih Bahan Baku --</option>
+                            @foreach($bahans as $bahan)
+                                <option value="{{ $bahan->id_bahan }}"
+                                        data-satuan="{{ $bahan->satuanDasar }}"
+                                        data-stok="{{ $bahan->stok }}"
+                                        data-nama="{{ $bahan->nama }}"
+                                        @selected(old('id_bahan') == $bahan->id_bahan)>
+                                    {{ $bahan->nama }} (Sisa: {{ number_format($bahan->stok, 0, ',', '.') }} {{ $bahan->satuanDasar }})
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
                 </div>
 
-                <!-- Pilih Bahan Baku -->
+                <!-- Jumlah Masuk + Badge Satuan Otomatis (g / ml / pcs) -->
                 <div>
-                    <div class="flex items-center justify-between mb-1.5">
-                        <label for="select-bahan" class="text-xs font-bold text-gray-800">Pilih Bahan Baku (Master Materials)</label>
-                        <span class="text-[11px] text-gray-400">Tersedia {{ isset($bahans) ? $bahans->count() : 7 }} bahan aktif</span>
-                    </div>
-                    <select id="select-bahan" name="id_bahan" onchange="updateProyeksi()" required
-                            class="bg-white border border-gray-300 text-gray-900 text-xs font-semibold rounded-lg focus:ring-gray-800 focus:border-gray-800 block w-full px-3.5 py-2.5">
-                        @forelse($bahans ?? [] as $b)
-                            <option value="{{ $b->id_bahan }}"
-                                    data-nama="{{ $b->nama }}"
-                                    data-sku="RAW-{{ str_pad($b->id_bahan, 2, '0', STR_PAD_LEFT) }}"
-                                    data-stok="{{ $b->stok }}"
-                                    data-satuan="{{ $b->satuanDasar }}">
-                                {{ $b->nama }} (RAW-{{ str_pad($b->id_bahan, 2, '0', STR_PAD_LEFT) }})
-                            </option>
-                        @empty
-                            <option value="1" data-nama="Biji Kopi Arabika" data-sku="RAW-BKA-01" data-stok="450" data-satuan="g">Biji Kopi Arabika (RAW-BKA-01)</option>
-                            <option value="2" data-nama="Susu Segar UHT" data-sku="RAW-SHT-02" data-stok="1200" data-satuan="ml">Susu Segar UHT (RAW-SHT-02)</option>
-                        @endforelse
-                    </select>
-                </div>
-
-                <!-- Jumlah Masuk -->
-                <div>
-                    <div class="flex items-center justify-between mb-1.5">
-                        <label for="input-jumlah" class="text-xs font-bold text-gray-800">Jumlah Masuk</label>
-                        <span class="text-[11px] text-gray-400">Aturan: Angka kuantitas harus &gt; 0</span>
-                    </div>
-                    <div class="relative">
-                        <input type="number" id="input-jumlah" name="jumlah" value="2000" min="0.01" step="0.01" oninput="updateProyeksi()" required
-                               class="bg-white border border-gray-300 text-gray-900 text-sm font-bold rounded-lg focus:ring-gray-800 focus:border-gray-800 block w-full pl-3.5 pr-12 py-2.5">
-                        <span id="badge-satuan-input" class="absolute inset-y-0 right-2 my-auto h-6 px-2 bg-gray-100 text-gray-600 text-xs font-bold rounded flex items-center">
-                            g
+                    <label for="jumlah" class="block mb-1.5 text-xs font-semibold text-gray-700">Jumlah Masuk</label>
+                    <div class="flex rounded-lg border border-gray-200 bg-gray-50 overflow-hidden focus-within:border-gray-800 focus-within:ring-1 focus-within:ring-gray-800">
+                        <input type="number" id="jumlah" name="jumlah" step="any" min="0.01" required
+                               value="{{ old('jumlah') }}" placeholder="Masukkan kuantitas sesuai satuan dasar..."
+                               class="w-full border-0 bg-transparent p-2.5 text-sm text-gray-900 focus:ring-0">
+                        <span id="labelSatuan"
+                              class="inline-flex items-center px-4 bg-gray-100 border-l border-gray-200 text-xs font-bold text-gray-700">
+                            -
                         </span>
                     </div>
+                    <p class="mt-1.5 text-[11px] text-gray-400">
+                        Pastikan angka sudah dikonversi ke satuan terkecil (<span class="font-semibold text-gray-600">g</span> untuk gram, <span class="font-semibold text-gray-600">ml</span> untuk mililiter, atau <span class="font-semibold text-gray-600">pcs</span> untuk satuan).
+                    </p>
                 </div>
 
-                <!-- Tombol Reset & Simpan -->
-                <div class="flex items-center justify-end gap-2.5 pt-2">
-                    <button type="reset" onclick="setTimeout(updateProyeksi, 10)" class="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition cursor-pointer">
-                        <span>&#8634; Reset</span>
-                    </button>
-                    <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-semibold text-white bg-gray-800 hover:bg-gray-900 rounded-lg transition cursor-pointer">
-                        <span>&#8853; Simpan Stok Masuk</span>
+                <div class="pt-2 flex justify-end">
+                    <button type="submit" class="inline-flex items-center gap-2 bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold px-5 py-2.5 rounded-lg transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                        <span>Simpan Stok Masuk</span>
                     </button>
                 </div>
             </form>
         </div>
-    </div>
 
-    <!-- Riwayat Stok Masuk -->
-    <div class="bg-white rounded-xl border border-gray-200/90 shadow-2xs overflow-hidden">
-        <div class="p-5 border-b border-gray-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- Kartu Proyeksi Inventaris (Real-time Preview) -->
+        <div class="bg-white p-6 rounded-xl border border-gray-200/90 shadow-2xs flex flex-col justify-between">
             <div>
-                <div class="flex items-center gap-2.5">
-                    <h2 class="text-base font-bold text-gray-900">Riwayat Stok Masuk</h2>
-                    <span class="bg-gray-100 text-gray-600 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
-                        {{ isset($riwayatStok) ? $riwayatStok->count() : 8 }} transaksi penerimaan
-                    </span>
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-base font-bold text-gray-900">Proyeksi Inventaris</h2>
+                    <span class="bg-gray-100 text-gray-600 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">Simulasi</span>
                 </div>
-                <p class="text-xs text-gray-500 mt-0.5">Daftar seluruh riwayat log bahan baku yang masuk ke gudang operasional.</p>
-            </div>
 
-            <div class="flex flex-wrap items-center gap-2.5">
-                <div class="relative">
-                    <input type="text" id="search-riwayat" onkeyup="cariRiwayat()" placeholder="Cari nama bahan / SKU..."
-                           class="bg-gray-100 border-0 text-gray-900 text-xs rounded-lg focus:ring-2 focus:ring-gray-800 pl-3.5 pr-8 py-2">
+                <div class="p-3.5 rounded-lg bg-gray-50 border border-gray-200/80 mb-4">
+                    <p class="text-[11px] text-gray-500">Bahan Dipilih</p>
+                    <p id="proyeksiNamaBahan" class="text-sm font-bold text-gray-900 mt-0.5">Belum ada bahan dipilih</p>
+                </div>
+
+                <div class="space-y-3 text-sm">
+                    <div class="flex items-center justify-between py-2 border-b border-gray-100">
+                        <span class="text-xs text-gray-500">Stok Saat Ini</span>
+                        <span id="proyeksiStokAwal" class="font-semibold text-gray-800">0 -</span>
+                    </div>
+                    <div class="flex items-center justify-between py-2 border-b border-gray-100">
+                        <span class="text-xs text-gray-500">Penambahan Masuk</span>
+                        <span id="proyeksiTambahan" class="font-semibold text-emerald-600">+0 -</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-2">
+                        <span class="text-xs font-bold text-gray-900">Estimasi Total Stok Baru</span>
+                        <span id="proyeksiTotalBaru" class="text-base font-bold text-gray-900">0 -</span>
+                    </div>
                 </div>
             </div>
         </div>
+    </div>
 
-        <div class="relative overflow-x-auto">
+    <!-- Tabel Riwayat Stok Masuk -->
+    <div class="bg-white p-6 rounded-xl border border-gray-200/90 shadow-2xs">
+        <div class="mb-5">
+            <h2 class="text-base font-bold text-gray-900">Riwayat Stok Masuk</h2>
+            <p class="text-xs text-gray-500 mt-0.5">Catatan kronologis seluruh penerimaan bahan baku yang telah diinput.</p>
+        </div>
+
+        <div class="relative overflow-x-auto rounded-lg border border-gray-200/80">
             <table class="w-full text-sm text-left text-gray-700">
-                <thead class="text-xs font-semibold text-gray-500 bg-gray-50/70 border-b border-gray-200">
+                <thead class="text-xs font-semibold text-gray-600 bg-gray-100/90 border-b border-gray-200">
                     <tr>
-                        <th class="px-5 py-3">Tanggal Penerimaan</th>
-                        <th class="px-4 py-3">Nama Bahan (SKU)</th>
-                        <th class="px-4 py-3 text-right">Jumlah Masuk</th>
-                        <th class="px-4 py-3 text-center">Satuan Dasar</th>
-                        <th class="px-4 py-3">Dicatat Oleh</th>
-                        <th class="px-5 py-3 text-right">Status Verifikasi</th>
+                        <th scope="col" class="px-4 py-3">Waktu Penerimaan</th>
+                        <th scope="col" class="px-4 py-3">Nama Bahan</th>
+                        <th scope="col" class="px-4 py-3 text-right">Jumlah Masuk</th>
+                        <th scope="col" class="px-4 py-3 text-center">Satuan</th>
+                        <th scope="col" class="px-4 py-3 text-right">Dicatat Oleh</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($riwayatStok ?? [] as $log)
-                        <tr class="bg-white hover:bg-gray-50 baris-riwayat">
-                            <td class="px-5 py-3.5 text-xs font-medium text-gray-800">
-                                {{ \Carbon\Carbon::parse($log->tanggal)->format('d M Y, H:i') }} WIB
+                        <tr class="bg-white hover:bg-gray-50">
+                            <td class="px-4 py-3.5 text-xs text-gray-600">
+                                {{ $log->tanggal ? $log->tanggal->format('d M Y, H:i') : '-' }}
                             </td>
-                            <td class="px-4 py-3.5 nama-riwayat">
-                                <p class="font-bold text-gray-900">{{ $log->bahan->nama }}</p>
-                                <p class="text-[11px] text-gray-400">RAW-{{ str_pad($log->id_bahan, 2, '0', STR_PAD_LEFT) }}</p>
+                            <td class="px-4 py-3.5 font-semibold text-gray-900">
+                                {{ $log->bahan->nama ?? 'Bahan Dihapus' }}
                             </td>
                             <td class="px-4 py-3.5 text-right font-bold text-emerald-600">
                                 +{{ number_format($log->jumlah, 0, ',', '.') }}
                             </td>
                             <td class="px-4 py-3.5 text-center">
-                                <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded">{{ $log->bahan->satuanDasar }}</span>
-                            </td>
-                            <td class="px-4 py-3.5 text-xs text-gray-700 capitalize">
-                                {{ $log->user->username ?? 'Manajer' }}
-                            </td>
-                            <td class="px-5 py-3.5 text-right">
-                                <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 text-[11px] font-semibold px-3 py-1 rounded-full">
-                                    <span>Selesai / Terverifikasi</span> 
+                                <span class="bg-gray-100 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-md">
+                                    {{ $log->bahan->satuanDasar ?? '-' }}
                                 </span>
+                            </td>
+                            <td class="px-4 py-3.5 text-right text-xs font-medium text-gray-700">
+                                Manajer
                             </td>
                         </tr>
                     @empty
-                        <tr class="bg-white">
-                            <td class="px-5 py-3.5 text-xs font-medium text-gray-800">03 Nov 2026, 08:30 WIB</td>
-                            <td class="px-4 py-3.5"><p class="font-bold text-gray-900">Biji Kopi Arabika</p><p class="text-[11px] text-gray-400">RAW-BKA-01</p></td>
-                            <td class="px-4 py-3.5 text-right font-bold text-emerald-600">+2.000</td>
-                            <td class="px-4 py-3.5 text-center"><span class="bg-gray-100 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded">g</span></td>
-                            <td class="px-4 py-3.5 text-xs text-gray-700">Manajer</td>
-                            <td class="px-5 py-3.5 text-right"><span class="bg-emerald-50 text-emerald-700 text-[11px] font-semibold px-3 py-1 rounded-full">&bull; Selesai / Terverifikasi</span></td>
+                        <tr>
+                            <td colspan="5" class="px-4 py-8 text-center text-xs text-gray-400">
+                                Belum ada riwayat pencatatan stok masuk.
+                            </td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -204,42 +192,39 @@
     </div>
 </div>
 
-@push('scripts')
 <script>
-    function formatAngka(num) {
-        return new Intl.NumberFormat('id-ID').format(num);
-    }
+    document.addEventListener('DOMContentLoaded', function () {
+        const selectBahan       = document.getElementById('id_bahan');
+        const inputJumlah       = document.getElementById('jumlah');
+        const labelSatuan       = document.getElementById('labelSatuan');
+        const proyeksiNamaBahan = document.getElementById('proyeksiNamaBahan');
+        const proyeksiStokAwal  = document.getElementById('proyeksiStokAwal');
+        const proyeksiTambahan  = document.getElementById('proyeksiTambahan');
+        const proyeksiTotalBaru = document.getElementById('proyeksiTotalBaru');
 
-    function updateProyeksi() {
-        const select = document.getElementById('select-bahan');
-        const option = select.options[select.selectedIndex];
-        const nama = option.getAttribute('data-nama');
-        const sku = option.getAttribute('data-sku');
-        const stokLama = parseFloat(option.getAttribute('data-stok')) || 0;
-        const satuan = option.getAttribute('data-satuan') || 'g';
-        const jumlahMasuk = parseFloat(document.getElementById('input-jumlah').value) || 0;
-        const totalBaru = stokLama + jumlahMasuk;
+        function perbaruiSatuanDanProyeksi() {
+            const opsiTerpilih = selectBahan.options[selectBahan.selectedIndex];
+            const namaBahan    = opsiTerpilih ? (opsiTerpilih.dataset.nama || 'Belum ada bahan dipilih') : 'Belum ada bahan dipilih';
+            const satuan       = opsiTerpilih ? (opsiTerpilih.dataset.satuan || '-') : '-';
+            const stokAwal     = opsiTerpilih ? (parseFloat(opsiTerpilih.dataset.stok) || 0) : 0;
+            const jumlahMasuk  = parseFloat(inputJumlah.value) || 0;
+            const totalBaru    = stokAwal + jumlahMasuk;
 
-        document.getElementById('badge-satuan-input').textContent = satuan;
-        document.getElementById('info-satuan').textContent = satuan;
-        document.getElementById('info-stok-sekarang').textContent = formatAngka(stokLama) + ' ' + satuan;
+            // Update badge satuan (g / ml / pcs) di samping input
+            labelSatuan.textContent = satuan;
 
-        document.getElementById('proyeksi-nama').textContent = nama;
-        document.getElementById('proyeksi-sku').textContent = 'SKU: ' + sku;
-        document.getElementById('proyeksi-stok-lama').textContent = formatAngka(stokLama) + ' ' + satuan;
-        document.getElementById('proyeksi-tambah').textContent = '+' + formatAngka(jumlahMasuk) + ' ' + satuan;
-        document.getElementById('proyeksi-total').textContent = formatAngka(totalBaru) + ' ' + satuan;
-    }
+            // Update kartu simulasi proyeksi inventaris
+            proyeksiNamaBahan.textContent = namaBahan;
+            proyeksiStokAwal.textContent  = stokAwal.toLocaleString('id-ID') + ' ' + satuan;
+            proyeksiTambahan.textContent  = '+' + jumlahMasuk.toLocaleString('id-ID') + ' ' + satuan;
+            proyeksiTotalBaru.textContent = totalBaru.toLocaleString('id-ID') + ' ' + satuan;
+        }
 
-    function cariRiwayat() {
-        const keyword = document.getElementById('search-riwayat').value.toLowerCase();
-        document.querySelectorAll('.baris-riwayat').forEach(row => {
-            const text = row.querySelector('.nama-riwayat').textContent.toLowerCase();
-            row.style.display = text.includes(keyword) ? '' : 'none';
-        });
-    }
+        selectBahan.addEventListener('change', perbaruiSatuanDanProyeksi);
+        inputJumlah.addEventListener('input', perbaruiSatuanDanProyeksi);
 
-    document.addEventListener('DOMContentLoaded', updateProyeksi);
+        // Jalankan saat halaman pertama kali dibuka
+        perbaruiSatuanDanProyeksi();
+    });
 </script>
-@endpush
 @endsection

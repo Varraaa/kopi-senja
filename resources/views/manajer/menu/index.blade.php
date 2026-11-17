@@ -269,16 +269,6 @@
                             Simpan Perubahan
                         </button>
                     </div>
-
-                    <div class="mt-4 flex gap-2 rounded-lg bg-gray-50 p-3 text-xs text-gray-500">
-                        <svg class="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
-                            viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="9" />
-                            <path stroke-linecap="round" d="M12 8h.01M11 12h1v4h1" />
-                        </svg>
-                        <p>Menu nonaktif tidak bisa dipesan, tetapi pesanan yang sudah dibuat tetap diproses. Menu tidak
-                            dapat dihapus permanen untuk menjaga integritas riwayat penjualan.</p>
-                    </div>
                 </form>
 
                 {{-- Formula resep --}}
@@ -404,19 +394,6 @@
                             <p class="mt-1 text-xs text-gray-500">Harga Jual {{ $rp($dipilih->hargaJual) }}</p>
                         </div>
                     </div>
-
-                    <div
-                        class="mt-4 flex gap-2 rounded-lg border border-orange-100 bg-orange-50 p-3 text-xs text-orange-800">
-                        <svg class="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M12 9v4m0 4h.01M10.3 4.3L2.6 18a2 2 0 001.7 3h15.4a2 2 0 001.7-3L13.7 4.3a2 2 0 00-3.4 0z" />
-                        </svg>
-                        <p><span class="font-semibold">Aturan POS:</span> menu tanpa resep tidak dapat dipesan di
-                            sistem kasir agar kalkulasi stok bahan tetap presisi.</p>
-                    </div>
-                    <p class="mt-3 text-xs text-gray-400">* Satuan dasar bahan baku terkunci otomatis (g, ml, atau pcs)
-                        sesuai data bahan.</p>
                 </div>
             @else
                 <div
