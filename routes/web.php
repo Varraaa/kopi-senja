@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Kasir\PesananController;
 use App\Http\Controllers\Manajer\BahanController;
 use App\Http\Controllers\Manajer\DashboardController;
 use App\Http\Controllers\Manajer\MenuController;
@@ -18,7 +19,7 @@ Route::get('/', function () {
     return to_route(
         strtolower(Auth::user()->role) === 'manajer'
             ? 'manajer.dashboard'
-            : 'kasir.dashboard'
+            : 'kasir.pesanan.create'
     );
 });
 
@@ -63,6 +64,9 @@ Route::middleware('auth')->group(function () {
 
     // Area Kasir
     Route::middleware('role:Kasir')->prefix('kasir')->name('kasir.')->group(function () {
-        Route::get('/dashboard', fn() => view('kasir.dashboard'))->name('dashboard');
+        // Buat Pesanan (POS)
+        Route::get('/pesanan/buat', [PesananController::class, 'create'])->name('pesanan.create');
+        Route::post('/pesanan', [PesananController::class, 'store'])->name('pesanan.store');
+        Route::get('/pesanan/{pesanan}/struk', [PesananController::class, 'struk'])->name('pesanan.struk');
     });
 });

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class PesananBahan extends Model
 {
     protected $table = 'pesanan_bahan';
-    public $incrementing = false;
+    public $primaryKey = 'id_pesanan_bahan';
     public $timestamps = false;
 
     protected $fillable = [

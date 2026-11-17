@@ -17,7 +17,7 @@
         aria-label="Sidebar">
         <div class="px-4 py-5 overflow-y-auto">
             <!-- Brand Header -->
-            <a href="{{ Auth::user()->role === 'Manajer' ? route('manajer.dashboard') : route('kasir.dashboard') }}"
+            <a href="{{ Auth::user()->role === 'Manajer' ? route('manajer.dashboard') : route('kasir.pesanan.create') }}"
                 class="flex items-center gap-3 px-2 mb-7">
                 <div class="w-9 h-9 rounded-lg bg-gray-900 flex items-center justify-center p-1.5 shrink-0">
                     <img src="{{ asset('images/Logo-Kafe-putih.png') }}" alt="Logo Kedai Kopi Senja"
@@ -84,8 +84,8 @@
                 </div>
                 <ul class="space-y-1 font-medium text-sm">
                     <li>
-                        <a href="{{ route('kasir.dashboard') }}"
-                            class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('kasir.dashboard') ? 'bg-gray-200/80 text-gray-900 font-semibold' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
+                        <a href="{{ route('kasir.pesanan.create') }}"
+                            class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition {{ request()->routeIs('kasir.pesanan.create') ? 'bg-gray-200/80 text-gray-900 font-semibold' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }}">
                             <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                                 stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round"

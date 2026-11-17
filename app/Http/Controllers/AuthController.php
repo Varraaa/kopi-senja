@@ -96,7 +96,7 @@ class AuthController extends Controller
     {
         return match (strtolower($role)) {
             'manajer' => redirect()->route('manajer.dashboard'),
-            'kasir'   => redirect()->route('kasir.dashboard'),
+            'kasir'   => redirect()->route('kasir.pesanan.create'),
             default   => redirect()->route('login'),
         };
     }
