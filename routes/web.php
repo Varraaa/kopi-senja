@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Kasir\AntreanController;
 use App\Http\Controllers\Kasir\PesananController;
+use App\Http\Controllers\Kasir\ResetPelangganController;
 use App\Http\Controllers\Manajer\BahanController;
 use App\Http\Controllers\Manajer\DashboardController;
 use App\Http\Controllers\Manajer\MenuController;
@@ -74,5 +75,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/antrean', [AntreanController::class, 'index'])->name('antrean.index');
         Route::patch('/antrean/{pesanan}/status', [AntreanController::class, 'updateStatus'])->name('antrean.status');
         Route::patch('/antrean/{pesanan}/batalkan', [AntreanController::class, 'batalkan'])->name('antrean.batalkan');
+
+        // Reset Password Pelanggan
+        Route::get('/reset-pelanggan', [ResetPelangganController::class, 'index'])->name('reset-pelanggan.index');
+        Route::patch('/reset-pelanggan/{user}/reset', [ResetPelangganController::class, 'reset'])->name('reset-pelanggan.reset');
     });
 });
