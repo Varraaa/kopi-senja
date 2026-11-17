@@ -2,9 +2,10 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Manajer\BahanController;
+use App\Http\Controllers\Manajer\DashboardController;
 use App\Http\Controllers\Manajer\MenuController;
-use App\Http\Controllers\Manajer\SupplierController;
 use App\Http\Controllers\Manajer\StokMasukController;
+use App\Http\Controllers\Manajer\SupplierController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -39,8 +40,8 @@ Route::middleware('auth')->group(function () {
 
     // Area Manajer
     Route::middleware('role:Manajer')->prefix('manajer')->name('manajer.')->group(function () {
-        // DASHBOARD
-        Route::get('/dashboard', fn() => view('manajer.dashboard'))->name('dashboard');
+        // Dashboard & Laporan
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::post('/harga-supplier/sinkron', [SupplierController::class, 'sinkron'])->name('supplier.sinkron');
 
         // Menu dan resep
