@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Kasir\AntreanController;
 use App\Http\Controllers\Kasir\PesananController;
 use App\Http\Controllers\Manajer\BahanController;
 use App\Http\Controllers\Manajer\DashboardController;
@@ -64,9 +65,14 @@ Route::middleware('auth')->group(function () {
 
     // Area Kasir
     Route::middleware('role:Kasir')->prefix('kasir')->name('kasir.')->group(function () {
-        // Buat Pesanan (POS)
+        // Buat pesanan
         Route::get('/pesanan/buat', [PesananController::class, 'create'])->name('pesanan.create');
         Route::post('/pesanan', [PesananController::class, 'store'])->name('pesanan.store');
         Route::get('/pesanan/{pesanan}/struk', [PesananController::class, 'struk'])->name('pesanan.struk');
+
+        // Antrean pesanan
+        Route::get('/antrean', [AntreanController::class, 'index'])->name('antrean.index');
+        Route::patch('/antrean/{pesanan}/status', [AntreanController::class, 'updateStatus'])->name('antrean.status');
+        Route::patch('/antrean/{pesanan}/batalkan', [AntreanController::class, 'batalkan'])->name('antrean.batalkan');
     });
 });

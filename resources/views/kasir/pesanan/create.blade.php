@@ -8,7 +8,7 @@
     <!-- Header POS -->
     <div class="bg-white p-5 rounded-2xl border border-gray-200/90 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-            <h1 class="text-2xl font-bold tracking-tight text-gray-900">Point of Sale (POS) / Buat Pesanan</h1>
+            <h1 class="text-2xl font-bold tracking-tight text-gray-900">Buat Pesanan</h1>
             <p class="text-sm text-gray-500 mt-0.5">Pilih menu aktif, tentukan nomor meja, dan catat metode pembayaran pelanggan.</p>
         </div>
         <div class="inline-flex items-center gap-3 bg-gray-50 border border-gray-200 px-4 py-2 rounded-xl self-start md:self-auto">

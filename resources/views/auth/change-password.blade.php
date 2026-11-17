@@ -136,7 +136,7 @@
 
                 <!-- Button Batal & Simpan Kata Sandi -->
                 <div class="flex items-center justify-end gap-4 pt-4">
-                    <a href="{{ strtolower(Auth::user()->role) === 'manajer' ? route('manajer.dashboard') : route('kasir.dashboard') }}"
+                    <a href="{{ strtolower(Auth::user()->role) === 'manajer' ? route('manajer.dashboard') : route('kasir.pesanan.create') }}"
                        class="text-xs font-bold text-gray-800 hover:text-gray-600 px-3 py-2.5 transition">
                         Batal
                     </a>
