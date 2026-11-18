@@ -8,6 +8,7 @@ use App\Models\Menu;
 use App\Models\Pesanan;
 use App\Models\PesananBahan;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class PesananService
 {
@@ -170,10 +171,12 @@ class PesananService
             }
 
             // Update status pesanan menjadi Dibatalkan
-            $lockedPesanan->update([
-                'status'         => 'Dibatalkan',
-                'dibatalkanPada' => now(),
-            ]);
+            $updateData = ['status' => 'Dibatalkan'];
+            if (Schema::hasColumn('pesanan', 'dibatalkanPada')) {
+                $updateData['dibatalkanPada'] = now();
+            }
+
+            $lockedPesanan->update($updateData);
 
             return true;
         });

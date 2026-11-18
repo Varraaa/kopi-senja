@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id('id_pesanan');
             $table->unsignedBigInteger('id_user')->nullable();
             $table->unsignedTinyInteger('nomorMeja');
-            $table->enum('metodeBayar', ['Tunai','QRIS']);
-            $table->enum('status', ['Baru', 'Diproses', 'Selesai'])->default('Baru');
+            $table->string('metodeBayar', 30);
+            $table->enum('status', ['Baru', 'Diproses', 'Selesai', 'Dibatalkan'])->default('Baru');
             $table->decimal('subtotal', 12, 2);
             $table->decimal('serviceCharge', 12, 2);
             $table->decimal('pajak', 12, 2);

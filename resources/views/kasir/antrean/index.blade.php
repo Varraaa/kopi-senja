@@ -325,49 +325,49 @@
         </div>
     </div>
 
-    <!-- Modal Konfirmasi Pembatalan -->
+    <!-- Modal Konfirmasi Pembatalan (Versi Simpel) -->
     @if ($pesananTerpilih && $pesananTerpilih->status === 'Baru')
-        @php $kodeModal = '#ORD-' . $pesananTerpilih->dibuatPada->format('Ymd') . '-' . str_pad($pesananTerpilih->id_pesanan, 3, '0', STR_PAD_LEFT); @endphp
+        @php
+            $kodeModal =
+                '#ORD-' .
+                $pesananTerpilih->dibuatPada->format('Ymd') .
+                '-' .
+                str_pad($pesananTerpilih->id_pesanan, 3, '0', STR_PAD_LEFT);
+        @endphp
         <div id="modalBatalPesanan" tabindex="-1" aria-hidden="true"
-            class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full bg-gray-900/50">
+            class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
             <div class="relative p-4 w-full max-w-md max-h-full">
-                <div class="relative bg-white rounded-2xl border border-gray-200 shadow-lg p-6 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2 text-red-600">
-                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                stroke-width="2">
+                <div class="relative bg-white rounded-2xl border border-gray-200 p-6 shadow-xl">
+                    <div class="flex items-start gap-3.5">
+                        <div
+                            class="flex-shrink-0 w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
                             </svg>
-                            <h3 class="text-base font-bold text-gray-900">Konfirmasi Pembatalan</h3>
                         </div>
-                        <span
-                            class="bg-red-50 text-red-600 text-[11px] font-semibold px-2.5 py-0.5 rounded-md">Bahaya</span>
+                        <div>
+                            <h3 class="text-base font-bold text-gray-900">Batalkan Pesanan?</h3>
+                            <p class="text-sm text-gray-500 mt-1 leading-relaxed">
+                                Pesanan <span class="font-semibold text-gray-800">{{ $kodeModal }}</span> akan
+                                dibatalkan dan stok bahan baku otomatis dikembalikan.
+                            </p>
+                        </div>
                     </div>
 
-                    <p class="text-xs text-gray-600 leading-relaxed">
-                        Batalkan pesanan <strong class="text-gray-900">{{ $kodeModal }}</strong>? Stok bahan baku akan
-                        dikembalikan ke inventaris gudang secara instan.
-                    </p>
-
-                    <div class="p-3 rounded-xl bg-gray-50 border border-gray-200 text-[11px] text-gray-500">
-                        Tindakan ini tidak dapat dibatalkan. Resep dan kalkulasi stok otomatis dikalibrasi ulang.
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-2.5 pt-2">
-                        <form action="{{ route('kasir.antrean.batalkan', $pesananTerpilih->id_pesanan) }}" method="POST"
-                            class="col-span-2">
-                            @csrf @method('PATCH')
-                            <button type="submit"
-                                class="w-full py-2.5 px-4 bg-red-700 hover:bg-red-800 text-white text-xs font-semibold rounded-xl transition cursor-pointer">
-                                Ya, Batalkan Pesanan
-                            </button>
-                        </form>
+                    <form action="{{ route('kasir.antrean.batalkan', $pesananTerpilih->id_pesanan) }}" method="POST"
+                        class="mt-6 flex items-center justify-end gap-2.5">
+                        @csrf
+                        @method('PATCH')
                         <button type="button" data-modal-hide="modalBatalPesanan"
-                            class="py-2.5 px-3 bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold rounded-xl transition cursor-pointer">
+                            class="px-4 py-2 text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-xl transition cursor-pointer">
                             Kembali
                         </button>
-                    </div>
+                        <button type="submit"
+                            class="px-4 py-2 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 rounded-xl transition cursor-pointer">
+                            Ya, Batalkan
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>
