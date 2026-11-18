@@ -13,14 +13,14 @@ class Menu extends Model
     protected $fillable = [
         'nama',
         'hargaJual',
-        'aktif'
+        'aktif',
     ];
 
     protected function casts(): array
     {
         return [
             'hargaJual' => 'float',
-            'aktif' => 'boolean'
+            'aktif' => 'boolean',
         ];
     }
 
@@ -37,11 +37,13 @@ class Menu extends Model
     public function hitungHPP(): float
     {
         $hpp = 0;
+
         foreach ($this->resep as $r) {
             if ($r->bahan) {
                 $hpp += ($r->takaran * $r->bahan->hargaPerSatuanDasar);
             }
         }
+
         return round($hpp, 2);
     }
 
@@ -50,6 +52,7 @@ class Menu extends Model
         return round($this->hargaJual - $this->hitungHPP(), 2);
     }
 
+    // Mengecek apakah salah satu bahan baku pada resep tidak mencukupi untuk 1 porsi
     public function isHabis(): bool
     {
         if ($this->resep->isEmpty()) {
@@ -57,33 +60,39 @@ class Menu extends Model
         }
 
         foreach ($this->resep as $r) {
-            if (!$r->bahan || $r->bahan->stok < $r->takaran) {
+            if (!$r->bahan || $r->takaran <= 0 || $r->bahan->stok < $r->takaran) {
                 return true;
             }
         }
+
         return false;
     }
 
-    
     // Mengecek apakah menu aktif, memiliki resep, dan seluruh stok bahannya mencukupi minimal 1 porsi
-     
     public function isTersedia(): bool
     {
-        if (! $this->aktif || $this->resep->isEmpty()) {
-            return false;
-        }
-
-        foreach ($this->resep as $item) {
-            if (! $item->bahan || $item->bahan->stok < $item->takaran) {
-                return false;
-            }
-        }
-
-        return true;
+        return $this->aktif && $this->resep->isNotEmpty() && !$this->isHabis();
     }
 
+    // Alias pengecekan ketersediaan untuk validasi pemesanan di Kasir & Pelanggan
     public function bisaDipesan(): bool
     {
-        return $this->aktif && $this->resep->isNotEmpty() && !$this->isHabis();
+        return $this->isTersedia();
+    }
+
+    // Menghitung jumlah maksimal porsi yang dapat dibuat berdasarkan stok bahan terkecil
+    public function maksimalPorsi(): int
+    {
+        if (!$this->isTersedia()) {
+            return 0;
+        }
+
+        $porsiTersedia = [];
+
+        foreach ($this->resep as $r) {
+            $porsiTersedia[] = (int) floor($r->bahan->stok / $r->takaran);
+        }
+
+        return empty($porsiTersedia) ? 0 : min($porsiTersedia);
     }
 }
