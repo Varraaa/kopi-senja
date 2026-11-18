@@ -3,126 +3,81 @@
 namespace App\Services;
 
 use App\Models\Bahan;
-use Illuminate\Http\Client\ConnectionException;
-use Illuminate\Support\Carbon;
+use Exception;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Log;
 
 class HargaSupplierService
 {
-    /**
-     * Sinkronkan harga bahan dari Supplier.
-     * Hasil: ['status' => 'berhasil'|'fallback', 'pesan' => ..., 'diperbarui' => int, 'dilewati' => array]
-     */
-    public function sinkron(): array
+    // Mengambil daftar harga terbaru dari API Supplier (/harga-bahan)
+    // dan menyinkronkannya ke tabel `bahan` berdasarkan nama bahan
+    public function sinkronHarga(): array
     {
-        $url = rtrim((string) config('services.supplier.url'), '/');
-        $key = (string) config('services.supplier.key');
+        $baseUrl = rtrim((string) config('services.supplier.url'), '/');
+        $apiKey  = (string) config('services.supplier.key');
+        $header  = (string) config('services.supplier.header', 'X-API-Key');
+        $timeout = (int) config('services.supplier.timeout', 5);
 
-        // Konfigurasi kosong -> fallback
-        if ($url === '' || $key === '') {
-            return $this->fallback('Konfigurasi Supplier belum diisi');
+        if ($baseUrl === '' || $apiKey === '') {
+            throw new Exception('Konfigurasi URL atau API Key Supplier belum lengkap di file .env.');
         }
 
-        // Panggil layanan Supplier dari server (API key di header)
-        try {
-            $respons = Http::acceptJson()
-                ->timeout(config('services.supplier.timeout'))
-                ->withHeaders([config('services.supplier.header') => $key])
-                ->retry(2, 200, fn ($e) => $e instanceof ConnectionException, throw: false)
-                ->get($url . '/harga-bahan');
-        } catch (\Throwable $e) {
-            // Timeout, server mati, alamat salah
-            Log::warning('Supplier tidak terhubung: ' . $e->getMessage());
-            return $this->fallback('Layanan Supplier tidak dapat dihubungi');
+        // Panggil endpoint GET /harga-bahan menggunakan header autentikasi X-API-Key
+        $response = Http::withHeaders([
+                $header => $apiKey,
+            ])
+            ->acceptJson()
+            ->timeout($timeout)
+            ->retry(2, 500)
+            ->get($baseUrl . '/harga-bahan');
+
+        if ($response->failed()) {
+            throw new Exception('Gagal terhubung ke API Supplier (HTTP ' . $response->status() . ').');
         }
 
-        // API key salah -> status 401
-        if ($respons->status() === 401) {
-            return $this->fallback('API key Supplier tidak valid');
-        }
-        if ($respons->failed()) {
-            return $this->fallback('Layanan Supplier bermasalah (HTTP ' . $respons->status() . ')');
-        }
+        $payload    = $response->json();
+        $daftarItem = $payload['data'] ?? $payload;
 
-        $hasil = $this->bacaRespons($respons->json());
-        if ($hasil === null) {
-            return $this->fallback('Format data Supplier tidak dikenali');
+        if (!is_array($daftarItem)) {
+            throw new Exception('Format respons JSON dari API Supplier tidak valid.');
         }
 
-        return $this->simpan($hasil['tanggal'], $hasil['items']);
-    }
-
-    // Bentuk JSON: {"diperbarui":"2026-11-01","data":[{"kode","nama","satuan_dasar","harga_per_satuan"}]}
-    private function bacaRespons(mixed $json): ?array
-    {
-        if (! is_array($json) || ! is_array($json['data'] ?? null)) {
-            return null;
-        }
-
-        try {
-            $tanggal = isset($json['diperbarui']) ? Carbon::parse($json['diperbarui']) : now();
-        } catch (\Throwable) {
-            $tanggal = now();
-        }
-
-        $items = [];
-        foreach ($json['data'] as $b) {
-            $harga = $b['harga_per_satuan'] ?? null;
-            if (! empty($b['nama']) && is_numeric($harga) && $harga >= 0) {
-                $items[] = [
-                    'nama'   => (string) $b['nama'],
-                    'satuan' => (string) ($b['satuan_dasar'] ?? ''),
-                    'harga'  => (float) $harga,
-                ];
-            }
-        }
-
-        return ['tanggal' => $tanggal, 'items' => $items];
-    }
-
-    // Simpan harga baru (satu transaksi). Bahan tidak dikenal atau satuan berbeda dilewati.
-    private function simpan(Carbon $tanggal, array $items): array
-    {
         $diperbarui = 0;
-        $dilewati = [];
+        $dilewati   = 0;
 
-        DB::transaction(function () use ($tanggal, $items, &$diperbarui, &$dilewati) {
-            foreach ($items as $item) {
-                $bahan = Bahan::cariByNama($item['nama']);
+        // Sinkronisasi harga_per_satuan ke database secara atomik
+        DB::transaction(function () use ($daftarItem, &$diperbarui, &$dilewati) {
+            foreach ($daftarItem as $item) {
+                $namaBahan = trim((string) ($item['nama'] ?? ''));
+                $hargaBaru = $item['harga_per_satuan'] ?? null;
 
-                if (! $bahan || ($item['satuan'] !== '' && $bahan->satuanDasar !== $item['satuan'])) {
-                    $dilewati[] = $item['nama'];
+                // Lewati jika nama kosong atau harga tidak valid
+                if ($namaBahan === '' || !is_numeric($hargaBaru) || $hargaBaru < 0) {
+                    $dilewati++;
                     continue;
                 }
 
-                $bahan->perbaruiHarga($item['harga'], $tanggal);
+                // Cari data bahan baku berdasarkan nama (case-insensitive)
+                $bahan = Bahan::whereRaw('LOWER(nama) = ?', [strtolower($namaBahan)])->first();
+
+                if (!$bahan) {
+                    $dilewati++;
+                    continue;
+                }
+
+                // Perbarui harga acuan supplier dan timestamp sinkronisasi terakhir
+                $bahan->update([
+                    'hargaAcuan'        => (float) $hargaBaru,
+                    'tanggalHargaAcuan' => now(),
+                ]);
+
                 $diperbarui++;
             }
         });
 
         return [
-            'status'     => 'berhasil',
-            'pesan'      => "Sinkronisasi berhasil dengan harga supplier terbaru ({$diperbarui} bahan diperbarui)",
             'diperbarui' => $diperbarui,
             'dilewati'   => $dilewati,
-        ];
-    }
-
-    // Layanan gagal: tidak ada harga yang diubah, tampilkan tanggal pembaruan terakhir
-    private function fallback(string $sebab): array
-    {
-        $terakhir = Bahan::max('hargaDiperbaruiPada');
-        $tanggal = $terakhir
-            ? Carbon::parse($terakhir)->locale('id')->translatedFormat('d F Y')
-            : 'belum pernah diperbarui';
-
-        return [
-            'status'     => 'fallback',
-            'pesan'      => "{$sebab}. Sistem memakai harga terakhir (diperbarui {$tanggal}).",
-            'diperbarui' => 0,
-            'dilewati'   => [],
         ];
     }
 }
