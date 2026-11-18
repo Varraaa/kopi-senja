@@ -12,21 +12,12 @@
                 <p class="text-sm text-gray-500 mt-0.5">Bantu pelanggan yang lupa password dengan memberikan sandi sementara
                     secara langsung di kasir.</p>
             </div>
-            <span
-                class="inline-flex items-center gap-1.5 bg-white border border-gray-200 px-3 py-1.5 rounded-xl text-xs font-semibold text-gray-700 self-start sm:self-auto">
-                <svg class="w-4 h-4 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
-                </svg>
-                Verifikasi Gerai
-            </span>
         </div>
 
         <!-- Pencarian Nomor HP Pelanggan -->
         <div class="bg-white p-6 rounded-2xl border border-gray-200/90 shadow-2xs space-y-3">
             <div class="flex items-center justify-between">
                 <label for="nomor_hp" class="text-xs font-bold text-gray-900">Nomor HP Pelanggan</label>
-                <span class="text-[11px] text-gray-400">Format: 08xxxxxxxxxx</span>
             </div>
 
             <form action="{{ route('kasir.reset-pelanggan.index') }}" method="GET"
@@ -204,12 +195,12 @@
         <!-- Ketentuan Keamanan Singkat -->
         <div class="bg-white p-5 rounded-2xl border border-gray-200/90 shadow-2xs grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="bg-gray-50 p-4 rounded-xl">
-                <p class="text-xs font-bold text-gray-900">&#10003; Proses Instan di Tempat</p>
+                <p class="text-xs font-bold text-gray-900">Proses Instan di Tempat</p>
                 <p class="text-[11px] text-gray-500 mt-1">Password sementara langsung aktif seketika tanpa memerlukan
                     konfirmasi email.</p>
             </div>
             <div class="bg-gray-50 p-4 rounded-xl">
-                <p class="text-xs font-bold text-gray-900">&#128274; Wajib Ganti Sandi</p>
+                <p class="text-xs font-bold text-gray-900">Wajib Ganti Sandi</p>
                 <p class="text-[11px] text-gray-500 mt-1">Pelanggan wajib memperbarui sandi pribadi pada layar pertama
                     setelah berhasil masuk.</p>
             </div>
