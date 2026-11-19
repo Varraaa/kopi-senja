@@ -11,11 +11,29 @@
                 <p class="text-sm text-gray-500 mt-1">Konfigurasi master bahan baku operasional bar dan ambang peringatan
                     restok otomatis.</p>
             </div>
-            <button data-modal-target="modal-tambah-bahan" data-modal-toggle="modal-tambah-bahan" type="button"
+            <button type="button" onclick="bukaModalTambahBahan()"
                 class="inline-flex items-center gap-2 bg-gray-800 hover:bg-gray-900 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition cursor-pointer self-start sm:self-auto">
                 <span>+ Tambah Bahan</span>
             </button>
         </div>
+
+        <!-- Alert Sukses / Error -->
+        @if (session('success'))
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if ($errors->any())
+            <div class="p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs space-y-1">
+                <p class="font-bold">Gagal menyimpan data:</p>
+                <ul class="list-disc list-inside">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
         <!-- Card Ringkasan -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -124,7 +142,7 @@
                                     <span class="text-xs text-gray-400">/ {{ $b->satuanDasar }}</span>
                                 </td>
                                 <td class="px-4 py-3.5 text-center text-xs text-gray-500">
-                                    {{ $b->hargaDiperbaruiPada ? $b->hargaDiperbaruiPada->format('d M Y') : '03 Nov 2026' }}
+                                    {{ $b->hargaDiperbaruiPada ? $b->hargaDiperbaruiPada->format('d M Y, H:i') . ' WIB' : '-' }}
                                 </td>
                                 <td class="px-4 py-3.5 text-center">
                                     @if ($menipis)
@@ -160,29 +178,9 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr class="bg-white">
-                                <td class="px-5 py-3.5">
-                                    <p class="font-bold text-gray-900">Biji Kopi Arabika</p>
-                                    <p class="text-[11px] text-gray-400">SKU: RAW-BKA-01</p>
-                                </td>
-                                <td class="px-4 py-3.5 text-center"><span
-                                        class="bg-gray-100 text-gray-700 text-xs font-semibold px-2.5 py-1 rounded-md">g</span>
-                                </td>
-                                <td class="px-4 py-3.5 text-right font-bold text-red-600">450 g</td>
-                                <td class="px-4 py-3.5 text-right text-gray-600">1.000 g</td>
-                                <td class="px-4 py-3.5 text-right"><span class="font-bold text-gray-900">Rp280</span>
-                                    <span class="text-xs text-gray-400">/ g</span></td>
-                                <td class="px-4 py-3.5 text-center text-xs text-gray-500">03 Nov 2026</td>
-                                <td class="px-4 py-3.5 text-center"><span
-                                        class="bg-red-50 text-red-600 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">&bull;
-                                        Menipis</span></td>
-                                <td class="px-5 py-3.5 text-right">
-                                    <div class="inline-flex items-center gap-2">
-                                        <input type="number" value="1000"
-                                            class="w-24 border border-gray-300 rounded-lg text-xs font-bold py-1.5 px-2.5 text-right">
-                                        <button type="button"
-                                            class="bg-gray-800 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">Simpan</button>
-                                    </div>
+                            <tr>
+                                <td colspan="8" class="px-5 py-10 text-center text-xs text-gray-400">
+                                    Belum ada data bahan baku terdaftar.
                                 </td>
                             </tr>
                         @endforelse
@@ -191,72 +189,88 @@
             </div>
 
             <div class="px-5 py-3 bg-gray-50/70 border-t border-gray-100 text-xs text-gray-500">
-                Menampilkan {{ isset($bahans) ? $bahans->count() : 7 }} dari {{ isset($bahans) ? $bahans->count() : 7 }}
+                Menampilkan {{ isset($bahans) ? $bahans->count() : 0 }} dari {{ isset($bahans) ? $bahans->count() : 0 }}
                 bahan baku
             </div>
         </div>
     </div>
 
-    <!-- Tambah Bahan Baru -->
+    <!-- Modal Tambah Bahan Baru -->
     <div id="modal-tambah-bahan" tabindex="-1" aria-hidden="true"
-        class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
-        <div class="relative p-4 w-full max-w-md max-h-full">
-            <div class="relative bg-white rounded-xl shadow-lg border border-gray-200">
-                <div class="flex items-center justify-between p-4 border-b border-gray-100">
-                    <h3 class="text-base font-bold text-gray-900">Tambah Bahan Baku Baru</h3>
-                    <button type="button" data-modal-hide="modal-tambah-bahan"
-                        class="text-gray-400 hover:text-gray-900 rounded-lg text-sm w-8 h-8 inline-flex justify-center items-center cursor-pointer">✕</button>
-                </div>
-                <form action="{{ Route::has('manajer.bahan.store') ? route('manajer.bahan.store') : '#' }}"
-                    method="POST" class="p-5 space-y-4">
-                    @csrf
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-700 mb-1">Nama Bahan</label>
-                        <input type="text" name="nama" placeholder="Contoh: Bubuk Cokelat Premium" required
-                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5">
-                    </div>
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 mb-1">Satuan Dasar</label>
-                            <select name="satuanDasar" required
-                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5">
-                                <option value="g">Gram (g)</option>
-                                <option value="ml">Mililiter (ml)</option>
-                                <option value="pcs">Pcs (pcs)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-700 mb-1">Batas Minimum</label>
-                            <input type="number" name="batasMinimum" min="0" value="500" required
-                                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-700 mb-1">Harga per Satuan Dasar (Rp)</label>
-                        <input type="number" name="hargaPerSatuanDasar" min="0" placeholder="250" required
-                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5">
-                    </div>
-                    <div class="flex justify-end gap-2 pt-2">
-                        <button type="button" data-modal-hide="modal-tambah-bahan"
-                            class="px-4 py-2 text-xs font-semibold text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 cursor-pointer">Batal</button>
-                        <button type="submit"
-                            class="px-4 py-2 text-xs font-semibold text-white bg-gray-800 rounded-lg hover:bg-gray-900 cursor-pointer">Simpan
-                            Bahan</button>
-                    </div>
-                </form>
+        onclick="if(event.target === this) tutupModalTambahBahan()"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center bg-gray-900/50 backdrop-blur-[1px] p-4">
+        <div class="relative w-full max-w-md bg-white rounded-xl shadow-xl border border-gray-200">
+            <div class="flex items-center justify-between p-4 border-b border-gray-100">
+                <h3 class="text-base font-bold text-gray-900">Tambah Bahan Baku Baru</h3>
+                <button type="button" onclick="tutupModalTambahBahan()"
+                    class="text-gray-400 hover:text-gray-900 rounded-lg text-sm w-8 h-8 inline-flex justify-center items-center cursor-pointer">✕</button>
             </div>
+            <form action="{{ Route::has('manajer.bahan.store') ? route('manajer.bahan.store') : '#' }}" method="POST"
+                class="p-5 space-y-4">
+                @csrf
+                <div>
+                    <label for="inputNamaBahan" class="block text-xs font-semibold text-gray-700 mb-1">Nama Bahan</label>
+                    <input type="text" id="inputNamaBahan" name="nama" placeholder="Contoh: Bubuk Cokelat Premium"
+                        required
+                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Satuan Dasar</label>
+                        <select name="satuanDasar" required
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5">
+                            <option value="g">Gram (g)</option>
+                            <option value="ml">Mililiter (ml)</option>
+                            <option value="pcs">Pcs (pcs)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Batas Minimum</label>
+                        <input type="number" name="batasMinimum" min="0" value="500" required
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">Harga per Satuan Dasar (Rp)</label>
+                    <input type="number" name="hargaPerSatuanDasar" min="0" placeholder="250" required
+                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="tutupModalTambahBahan()"
+                        class="px-4 py-2 text-xs font-semibold text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 cursor-pointer">Batal</button>
+                    <button type="submit"
+                        class="px-4 py-2 text-xs font-semibold text-white bg-gray-800 rounded-lg hover:bg-gray-900 cursor-pointer">Simpan
+                        Bahan</button>
+                </div>
+            </form>
         </div>
     </div>
 
-    @push('scripts')
-        <script>
-            function cariBahan() {
-                const keyword = document.getElementById('filter-bahan').value.toLowerCase();
-                document.querySelectorAll('.baris-bahan').forEach(row => {
-                    const nama = row.querySelector('.nama-bahan').textContent.toLowerCase();
-                    row.style.display = nama.includes(keyword) ? '' : 'none';
-                });
+    <script>
+        function bukaModalTambahBahan() {
+            const modal = document.getElementById('modal-tambah-bahan');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('inputNamaBahan')?.focus();
+            }, 50);
+        }
+
+        function tutupModalTambahBahan() {
+            document.getElementById('modal-tambah-bahan').classList.add('hidden');
+        }
+
+        function cariBahan() {
+            const keyword = document.getElementById('filter-bahan').value.toLowerCase();
+            document.querySelectorAll('.baris-bahan').forEach(row => {
+                const nama = row.querySelector('.nama-bahan').textContent.toLowerCase();
+                row.style.display = nama.includes(keyword) ? '' : 'none';
+            });
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                tutupModalTambahBahan();
             }
-        </script>
-    @endpush
+        });
+    </script>
 @endsection
