@@ -122,8 +122,8 @@
                             <tr class="bg-white hover:bg-gray-50 baris-bahan">
                                 <td class="px-5 py-3.5">
                                     <p class="font-bold text-gray-900 nama-bahan">{{ $b->nama }}</p>
-                                    <p class="text-[11px] text-gray-400">SKU:
-                                        RAW-{{ str_pad($b->id_bahan, 2, '0', STR_PAD_LEFT) }}</p>
+                                    <p class="text-[11px] text-gray-400">
+                                        BHN-{{ str_pad($b->id_bahan, 2, '0', STR_PAD_LEFT) }}</p>
                                 </td>
                                 <td class="px-4 py-3.5 text-center">
                                     <span
