@@ -62,7 +62,7 @@
                                 <div class="flex items-center justify-between gap-2 mb-2.5">
                                     <span
                                         class="text-[11px] font-medium px-2 py-0.5 rounded-md {{ $menu->bisa_dipesan ? 'bg-gray-100 text-gray-700' : 'bg-gray-200 text-gray-500' }}">
-                                        {{ $menu->resep->isEmpty() ? 'Tanpa Resep' : 'Menu Kafe' }}
+                                        {{ $menu->resep->isEmpty() ? 'Tanpa Resep' : $menu->kategori ?? 'Menu Kafe' }}
                                     </span>
                                     @unless ($menu->bisa_dipesan)
                                         <span
@@ -80,7 +80,7 @@
                             <div class="mt-4">
                                 @if ($menu->bisa_dipesan)
                                     <button type="button"
-                                        onclick="tambahItem({{ $menu->id_menu }}, {{ \Illuminate\Support\Js::from($menu->nama) }}, {{ $menu->hargaJual }})"
+                                        onclick="tambahItem({{ $menu->id_menu }}, {{ \Illuminate\Support\Js::from($menu->nama) }}, {{ $menu->hargaJual }}, {{ \Illuminate\Support\Js::from($menu->kategori) }})"
                                         class="w-full py-2 px-3 bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold rounded-xl transition cursor-pointer">
                                         + Tambah
                                     </button>
@@ -157,6 +157,8 @@
                 <div class="bg-gray-50 p-3.5 rounded-xl border border-gray-200/80 space-y-2 text-xs">
                     <div class="flex justify-between text-gray-600"><span>Subtotal</span><span id="tSub"
                             class="font-semibold text-gray-900">Rp0</span></div>
+                    <div id="barisDiskon" class="hidden justify-between text-emerald-700"><span>Diskon Happy Hour (Minuman
+                            20%)</span><span id="tDiskon" class="font-semibold">-Rp0</span></div>
                     <div class="flex justify-between text-gray-600"><span>Biaya Layanan (Service 5%)</span><span
                             id="tSrv" class="font-semibold text-gray-900">Rp0</span></div>
                     <div class="flex justify-between text-gray-600 pb-2 border-b border-gray-200/80">
@@ -226,24 +228,29 @@
     </div>
 
     <script>
-        const masterMenus = @json($menus->keyBy('id_menu'));
+        const masterMenus = @json($menuJs);
         let keranjang = {};
         (@json(old('items', []))).forEach(i => {
             if (masterMenus[i.id_menu]) keranjang[i.id_menu] = {
                 id: +i.id_menu,
                 nama: masterMenus[i.id_menu].nama,
                 harga: +masterMenus[i.id_menu].hargaJual,
+                kategori: masterMenus[i.id_menu].kategori,
                 qty: +i.qty
             };
         });
 
         const rp = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
 
-        function tambahItem(id, nama, harga) {
+        // O2: true bila halaman dibuka saat happy hour. Server tetap menentukan diskon final saat pesanan disimpan.
+        const HAPPY_HOUR = @json($happyHour);
+
+        function tambahItem(id, nama, harga, kategori) {
             keranjang[id] ? keranjang[id].qty++ : keranjang[id] = {
                 id,
                 nama,
                 harga: +harga,
+                kategori,
                 qty: 1
             };
             render();
@@ -261,9 +268,11 @@
             document.getElementById('jmlMenu').textContent = items.length + ' Menu';
             document.getElementById('btnSimpan').disabled = !items.length;
 
-            let sub = 0;
+            let sub = 0,
+                subMinuman = 0;
             document.getElementById('listKeranjang').innerHTML = items.length ? items.map(it => {
                     sub += it.harga * it.qty;
+                    if (it.kategori === 'Minuman') subMinuman += it.harga * it.qty;
                     return `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-gray-50 border border-gray-200/80">
             <div class="min-w-0 flex-1"><p class="text-xs font-bold text-gray-900 truncate">${it.nama}</p><p class="text-[11px] text-gray-500">${rp(it.harga)} &times; ${it.qty}</p></div>
             <div class="flex items-center gap-2 shrink-0">
@@ -283,12 +292,18 @@
                 `<input type="hidden" name="items[${idx}][id_menu]" value="${it.id}"><input type="hidden" name="items[${idx}][qty]" value="${it.qty}">`
             ).join('');
 
-            const srv = Math.round(sub * 0.05),
-                pjk = Math.round((sub + srv) * 0.10);
+            // Service dan pajak dihitung dari subtotal setelah diskon
+            const disk = HAPPY_HOUR ? Math.round(subMinuman * 0.20) : 0,
+                dasar = sub - disk,
+                srv = Math.round(dasar * 0.05),
+                pjk = Math.round((dasar + srv) * 0.10);
             document.getElementById('tSub').textContent = rp(sub);
+            document.getElementById('barisDiskon').classList.toggle('hidden', disk <= 0);
+            document.getElementById('barisDiskon').classList.toggle('flex', disk > 0);
+            document.getElementById('tDiskon').textContent = '-' + rp(disk);
             document.getElementById('tSrv').textContent = rp(srv);
             document.getElementById('tPjk').textContent = rp(pjk);
-            document.getElementById('tTot').textContent = rp(sub + srv + pjk);
+            document.getElementById('tTot').textContent = rp(dasar + srv + pjk);
         }
 
         document.querySelectorAll('.btn-meja').forEach(b => b.onclick = function() {
@@ -296,7 +311,7 @@
             document.getElementById('badgeMeja').textContent = 'Meja ' + this.dataset.meja;
             document.querySelectorAll('.btn-meja').forEach(x => x.className =
                 'btn-meja py-1.5 rounded-xl border text-xs font-semibold transition cursor-pointer bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100'
-                );
+            );
             this.className =
                 'btn-meja py-1.5 rounded-xl border text-xs font-semibold transition cursor-pointer bg-gray-900 text-white border-gray-900';
         });
@@ -305,7 +320,7 @@
             document.getElementById('inputMetode').value = this.dataset.metode;
             document.querySelectorAll('.btn-metode').forEach(x => x.className =
                 'btn-metode py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-gray-500 hover:text-gray-900'
-                );
+            );
             this.className =
                 'btn-metode py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-gray-900 shadow-2xs';
         });

@@ -10,8 +10,11 @@ class Menu extends Model
     protected $primaryKey = 'id_menu';
     public $timestamps = false;
 
+    public const KATEGORI = ['Minuman', 'Makanan'];
+
     protected $fillable = [
         'nama',
+        'kategori',
         'hargaJual',
         'aktif',
     ];

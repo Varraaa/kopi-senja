@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 class ResetPelangganController extends Controller
 {
@@ -53,7 +52,12 @@ class ResetPelangganController extends Controller
         }
 
         // Password sementara 8 karakter (memenuhi aturan minimal 8), huruf besar & angka
-        $passwordSementara = strtoupper(Str::random(8));
+        // Karakter yang mudah tertukar (O/0, I/1/L) dibuang agar mudah dibacakan ke pelanggan
+        $alfabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+        $passwordSementara = '';
+        for ($i = 0; $i < 8; $i++) {
+            $passwordSementara .= $alfabet[random_int(0, strlen($alfabet) - 1)];
+        }
 
         $user->update([
             'password'           => Hash::make($passwordSementara),

@@ -15,6 +15,7 @@ class Pesanan extends Model
         'metodeBayar',
         'status',
         'subtotal',
+        'diskon',
         'serviceCharge',
         'pajak',
         'total',
@@ -27,6 +28,7 @@ class Pesanan extends Model
         return [
             'nomorMeja' => 'integer',
             'subtotal' => 'float',
+            'diskon' => 'float',
             'serviceCharge' => 'float',
             'pajak' => 'float',
             'total' => 'float',

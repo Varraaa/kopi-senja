@@ -239,6 +239,12 @@
                             <div class="flex justify-between text-gray-600"><span>Subtotal</span><span
                                     class="font-semibold text-gray-900">Rp{{ number_format($pesananTerpilih->subtotal, 0, ',', '.') }}</span>
                             </div>
+                            @if ($pesananTerpilih->diskon > 0)
+                                <div class="flex justify-between text-emerald-700"><span>Diskon Happy Hour (Minuman
+                                        20%)</span><span
+                                        class="font-semibold">-Rp{{ number_format($pesananTerpilih->diskon, 0, ',', '.') }}</span>
+                                </div>
+                            @endif
                             <div class="flex justify-between text-gray-600"><span>Service (5%)</span><span
                                     class="font-semibold text-gray-900">Rp{{ number_format($pesananTerpilih->serviceCharge, 0, ',', '.') }}</span>
                             </div>

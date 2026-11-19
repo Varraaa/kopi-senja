@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Menu;
 use App\Models\Pesanan;
 use App\Services\PesananService;
+use App\Support\HappyHour;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -43,7 +44,19 @@ class PesananController extends Controller
         $nomorBerikutnya = '#ORD-' . now()->format('Ymd') . '-' . str_pad($jumlahHariIni, 3, '0', STR_PAD_LEFT);
         $nomorSingkat    = '#ORD-' . str_pad($jumlahHariIni, 3, '0', STR_PAD_LEFT);
 
-        return view('kasir.pesanan.create', compact('menus', 'nomorBerikutnya', 'nomorSingkat'));
+        // O2: tampilkan penanda dan hitung diskon di pratinjau bila sedang happy hour
+        $happyHour = HappyHour::aktif();
+
+        // Untuk JavaScript halaman POS hanya data yang boleh dilihat Kasir. Resep, harga bahan,
+        // HPP, dan margin tidak boleh ikut terkirim (terlihat lewat "view source").
+        $menuJs = $menus->mapWithKeys(fn ($m) => [$m->id_menu => [
+            'id_menu'   => $m->id_menu,
+            'nama'      => $m->nama,
+            'hargaJual' => $m->hargaJual,
+            'kategori'  => $m->kategori,
+        ]]);
+
+        return view('kasir.pesanan.create', compact('menus', 'menuJs', 'nomorBerikutnya', 'nomorSingkat', 'happyHour'));
     }
 
     // Memvalidasi input dari form POS dan menyerahkan proses transaksi ke PesananService

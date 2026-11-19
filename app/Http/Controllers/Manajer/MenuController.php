@@ -47,16 +47,20 @@ class MenuController extends Controller
     {
         $data = $request->validate([
             'nama_baru'       => ['required', 'string', 'max:100', Rule::unique('menu', 'nama')],
+            'kategori_baru'   => ['required', Rule::in(Menu::KATEGORI)],
             'harga_jual_baru' => ['required', 'numeric', 'min:0', 'max:99999999'],
         ], [
             'nama_baru.required'       => 'Nama menu wajib diisi.',
             'nama_baru.unique'         => 'Nama menu sudah ada.',
+            'kategori_baru.required'   => 'Kategori wajib dipilih.',
+            'kategori_baru.in'         => 'Kategori tidak valid.',
             'harga_jual_baru.required' => 'Harga jual wajib diisi.',
             'harga_jual_baru.min'      => 'Harga jual tidak boleh negatif.',
         ]);
 
         $menu = Menu::create([
             'nama'      => trim($data['nama_baru']),
+            'kategori'  => $data['kategori_baru'],
             'hargaJual' => $data['harga_jual_baru'],
             'aktif'     => true,
         ]);
@@ -71,16 +75,20 @@ class MenuController extends Controller
     {
         $data = $request->validate([
             'nama'      => ['required', 'string', 'max:100', Rule::unique('menu', 'nama')->ignore($menu->id_menu, 'id_menu')],
+            'kategori'  => ['required', Rule::in(Menu::KATEGORI)],
             'hargaJual' => ['required', 'numeric', 'min:0', 'max:99999999'],
         ], [
             'nama.required'      => 'Nama menu wajib diisi.',
             'nama.unique'        => 'Nama menu sudah ada.',
+            'kategori.required'  => 'Kategori wajib dipilih.',
+            'kategori.in'        => 'Kategori tidak valid.',
             'hargaJual.required' => 'Harga jual wajib diisi.',
             'hargaJual.min'      => 'Harga jual tidak boleh negatif.',
         ]);
 
         $menu->update([
             'nama'      => trim($data['nama']),
+            'kategori'  => $data['kategori'],
             'hargaJual' => $data['hargaJual'],
             'aktif'     => $request->boolean('aktif'),   // switch mati = tidak terkirim = false
         ]);

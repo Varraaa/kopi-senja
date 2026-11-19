@@ -8,12 +8,27 @@ use App\Models\ItemPesanan;
 use App\Models\Menu;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 
 class DashboardController extends Controller
 {
     // Menampilkan ringkasan: laporan penjualan per menu, stok kritis, dan analisis HPP & margin
     public function index(Request $request)
     {
+        // Rentang tanggal harus valid; bila tidak, kembali ke tampilan bawaan dengan pesan galat
+        $cek = Validator::make($request->all(), [
+            'tanggal_mulai'   => ['nullable', 'date_format:Y-m-d'],
+            'tanggal_selesai' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:tanggal_mulai'],
+        ], [
+            'tanggal_mulai.date_format'          => 'Format tanggal mulai tidak valid.',
+            'tanggal_selesai.date_format'        => 'Format tanggal selesai tidak valid.',
+            'tanggal_selesai.after_or_equal'     => 'Tanggal selesai tidak boleh sebelum tanggal mulai.',
+        ]);
+
+        if ($cek->fails()) {
+            return redirect()->route('manajer.dashboard')->with('error', $cek->errors()->first());
+        }
+
         // Tentukan rentang tanggal filter (default: awal bulan ini s/d hari ini)
         $tanggalMulai   = $request->input('tanggal_mulai', now()->startOfMonth()->format('Y-m-d'));
         $tanggalSelesai = $request->input('tanggal_selesai', now()->format('Y-m-d'));

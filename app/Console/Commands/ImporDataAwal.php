@@ -26,6 +26,7 @@ class ImporDataAwal extends Command
         'bahan_tolak'  => [],
         'menu_baru'    => 0,
         'menu_ada'     => 0,
+        'menu_kategori' => 0,
         'menu_tolak'   => [],
         'resep_masuk'  => 0,
         'resep_koreksi' => [],  // salah ketik yang dicocokkan
@@ -69,7 +70,7 @@ class ImporDataAwal extends Command
         return self::SUCCESS;
     }
 
-    // ---------- 1. BAHAN: satuan diseragamkan ke g / ml / pcs ----------
+    // BAHAN: satuan diseragamkan ke g / ml / pcs 
     private function imporBahan(array $rows): void
     {
         $ada = [];
@@ -127,7 +128,7 @@ class ImporDataAwal extends Command
         }
     }
 
-    // ---------- 2. MENU ----------
+    //  2. MENU 
     // Kembalian: peta kode CSV -> id_menu (dipakai untuk resep)
     private function imporMenu(array $rows): array
     {
@@ -149,12 +150,21 @@ class ImporDataAwal extends Command
                 continue;
             }
 
+            // Kategori dicocokkan ke master (Minuman/Makanan); dipakai fitur O2 happy hour
+            $kategori = collect(Menu::KATEGORI)->first(
+                fn ($k) => CsvImpor::kunci($k) === CsvImpor::kunci($r['kategori'] ?? '')
+            );
+
             $kunci = CsvImpor::kunci($nama);
             if (isset($ada[$kunci])) {
                 $id = $ada[$kunci];
+                // Menu lama yang kategorinya masih kosong ikut dilengkapi
+                if ($kategori && Menu::where('id_menu', $id)->whereNull('kategori')->update(['kategori' => $kategori])) {
+                    $this->lap['menu_kategori']++;
+                }
                 $this->lap['menu_ada']++;
             } else {
-                $menu = Menu::create(['nama' => $nama, 'hargaJual' => $harga, 'aktif' => true]);
+                $menu = Menu::create(['nama' => $nama, 'kategori' => $kategori, 'hargaJual' => $harga, 'aktif' => true]);
                 $id = $menu->id_menu;
                 $ada[$kunci] = $id;
                 $this->lap['menu_baru']++;
@@ -168,7 +178,7 @@ class ImporDataAwal extends Command
         return $peta;
     }
 
-    // ---------- 3. RESEP: salah ketik dicocokkan, bahan tak dikenal dilewati ----------
+    // RESEP: salah ketik dicocokkan, bahan tak dikenal dilewati 
     private function imporResep(array $rows, array $petaMenu): void
     {
         $bahanDb  = Bahan::all()->keyBy('id_bahan');
@@ -229,7 +239,7 @@ class ImporDataAwal extends Command
         }
     }
 
-    // ---------- Laporan ----------
+    // Laporan 
     private function laporan(array $tanpaResep, bool $dry): void
     {
         $l = $this->lap;
@@ -243,6 +253,7 @@ class ImporDataAwal extends Command
             ['Bahan sudah ada (dilewati)', $l['bahan_ada']],
             ['Menu baru',                  $l['menu_baru']],
             ['Menu sudah ada (dilewati)',  $l['menu_ada']],
+            ['Kategori menu dilengkapi',   $l['menu_kategori']],
             ['Baris resep diimpor',        $l['resep_masuk']],
             ['Nama bahan resep dikoreksi', count($l['resep_koreksi'])],
             ['Baris resep tidak diimpor',  count($l['resep_lewat'])],

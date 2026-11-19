@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('metodeBayar', 30);
             $table->enum('status', ['Baru', 'Diproses', 'Selesai', 'Dibatalkan'])->default('Baru');
             $table->decimal('subtotal', 12, 2);
+            $table->decimal('diskon', 12, 2)->default(0);
             $table->decimal('serviceCharge', 12, 2);
             $table->decimal('pajak', 12, 2);
             $table->decimal('total', 12, 2);

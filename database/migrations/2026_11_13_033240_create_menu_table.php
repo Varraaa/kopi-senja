@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('menu', function (Blueprint $table) {
             $table->id('id_menu');
             $table->string('nama')->unique();
+            $table->string('kategori', 20)->nullable(); 
             $table->decimal('hargaJual', 12, 2);
             $table->boolean('aktif')->default(true);
             $table->timestamps();

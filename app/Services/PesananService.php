@@ -7,8 +7,9 @@ use App\Models\ItemPesanan;
 use App\Models\Menu;
 use App\Models\Pesanan;
 use App\Models\PesananBahan;
+use App\Models\User;
+use App\Support\HappyHour;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 
 class PesananService
 {
@@ -16,14 +17,29 @@ class PesananService
     public function buatPesanan(int $idUser, int $nomorMeja, string $metodeBayar, array $items): array
     {
         return DB::transaction(function () use ($idUser, $nomorMeja, $metodeBayar, $items) {
+            // Pelanggan (APK) hanya boleh punya satu pesanan berstatus Baru.
+            // Baris user dikunci agar dua permintaan bersamaan tidak lolos keduanya.
+            $pembuat = User::where('id_user', $idUser)->lockForUpdate()->first();
+            if ($pembuat && $pembuat->role === 'Pelanggan'
+                && Pesanan::where('id_user', $idUser)->where('status', 'Baru')->exists()) {
+                return [
+                    'sukses' => false,
+                    'kode'   => 'PESANAN_BARU_ADA',
+                    'pesan'  => 'Anda masih memiliki pesanan berstatus Baru. Tunggu hingga diproses sebelum memesan lagi.',
+                    'kurang' => [],
+                ];
+            }
+
             $menuIds = collect($items)->pluck('id_menu')->unique()->all();
             $menus   = Menu::with(['resep.bahan'])
                 ->whereIn('id_menu', $menuIds)
                 ->get()
                 ->keyBy('id_menu');
 
+            $waktu          = now();   // satu waktu untuk cek happy hour dan dibuatPada
             $kebutuhanBahan = [];
             $subtotal       = 0;
+            $subtotalMinuman = 0;
 
             // Hitung subtotal & akumulasi total kebutuhan tiap bahan baku
             foreach ($items as $item) {
@@ -32,12 +48,17 @@ class PesananService
                 if (!$menu || !$menu->aktif || $menu->resep->isEmpty()) {
                     return [
                         'sukses' => false,
+                        'kode'   => 'MENU_TIDAK_VALID',
                         'pesan'  => 'Terdapat menu yang nonaktif atau belum memiliki resep.',
                         'kurang' => [],
                     ];
                 }
 
                 $subtotal += $menu->hargaJual * $item['qty'];
+
+                if ($menu->kategori === HappyHour::KATEGORI) {
+                    $subtotalMinuman += $menu->hargaJual * $item['qty'];
+                }
 
                 foreach ($menu->resep as $resep) {
                     $idBahan = $resep->id_bahan;
@@ -72,15 +93,15 @@ class PesananService
             if (!empty($bahanKurang)) {
                 return [
                     'sukses' => false,
+                    'kode'   => 'STOK_KURANG',
                     'pesan'  => 'Stok bahan baku tidak mencukupi untuk pesanan ini.',
                     'kurang' => $bahanKurang,
                 ];
             }
 
-            // Hitung Service Charge (5%), Pajak PB1 (10%), & Total Akhir
-            $serviceCharge = round($subtotal * 0.05, 2);
-            $pajak         = round(($subtotal + $serviceCharge) * 0.10, 2);
-            $total         = $subtotal + $serviceCharge + $pajak;
+            // O2 Happy hour (14.00 s/d sebelum 16.00 WIB): diskon 20% untuk kategori Minuman.
+            // Service 5% dan pajak 10% dihitung dari subtotal setelah diskon.
+            $tagihan = HappyHour::hitungTagihan($subtotal, $subtotalMinuman, HappyHour::aktif($waktu));
 
             // Simpan data utama pesanan
             $pesanan = Pesanan::create([
@@ -88,11 +109,12 @@ class PesananService
                 'nomorMeja'     => $nomorMeja,
                 'metodeBayar'   => $metodeBayar,
                 'status'        => 'Baru',
-                'subtotal'      => $subtotal,
-                'serviceCharge' => $serviceCharge,
-                'pajak'         => $pajak,
-                'total'         => $total,
-                'dibuatPada'    => now(),
+                'subtotal'      => $tagihan['subtotal'],
+                'diskon'        => $tagihan['diskon'],
+                'serviceCharge' => $tagihan['serviceCharge'],
+                'pajak'         => $tagihan['pajak'],
+                'total'         => $tagihan['total'],
+                'dibuatPada'    => $waktu,
             ]);
 
             // Simpan rincian item menu yang dipesan
@@ -171,12 +193,10 @@ class PesananService
             }
 
             // Update status pesanan menjadi Dibatalkan
-            $updateData = ['status' => 'Dibatalkan'];
-            if (Schema::hasColumn('pesanan', 'dibatalkanPada')) {
-                $updateData['dibatalkanPada'] = now();
-            }
-
-            $lockedPesanan->update($updateData);
+            $lockedPesanan->update([
+                'status'         => 'Dibatalkan',
+                'dibatalkanPada' => now(),
+            ]);
 
             return true;
         });

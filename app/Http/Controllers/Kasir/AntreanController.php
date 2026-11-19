@@ -15,7 +15,6 @@ class AntreanController extends Controller
     {
     }
 
-    
     // Menampilkan halaman daftar antrean pesanan, kartu statistik KPI, filter, dan panel detail
     public function index(Request $request)
     {

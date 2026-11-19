@@ -9,9 +9,9 @@
 
     // Galat form "Tambah Menu" tampil di modal; galat lain tampil di bagian atas halaman
     $galatLain = collect($errors->getMessages())
-        ->except(['nama_baru', 'harga_jual_baru'])
+        ->except(['nama_baru', 'harga_jual_baru', 'kategori_baru'])
         ->flatten();
-    $bukaModal = $errors->has('nama_baru') || $errors->has('harga_jual_baru');
+    $bukaModal = $errors->has('nama_baru') || $errors->has('harga_jual_baru') || $errors->has('kategori_baru');
 
     // Tautan yang mempertahankan pencarian, filter, dan menu terpilih
     $urlMenu = fn($id) => route(
@@ -240,6 +240,22 @@
                                 </div>
                             </div>
 
+                            <div>
+                                <label for="kategori" class="mb-1.5 block text-sm text-gray-600">Kategori</label>
+                                <select id="kategori" name="kategori" required class="{{ $kelasInput }}">
+                                    <option value="">Pilih kategori</option>
+                                    @foreach (\App\Models\Menu::KATEGORI as $k)
+                                        <option value="{{ $k }}" @selected(old('kategori', $dipilih->kategori) === $k)>
+                                            {{ $k }}</option>
+                                    @endforeach
+                                </select>
+                                @error('kategori')
+                                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                                @enderror
+                                <p class="mt-1 text-xs text-gray-500">Kategori Minuman mendapat diskon 20% pada happy hour
+                                    (14.00 sampai sebelum 16.00).</p>
+                            </div>
+
                             {{-- Switch Menu Aktif --}}
                             <label
                                 class="flex cursor-pointer items-center justify-between gap-4 rounded-lg bg-gray-50 p-3">
@@ -434,6 +450,18 @@
                     <input id="harga_jual_baru" type="number" name="harga_jual_baru" required min="0"
                         step="any" value="{{ old('harga_jual_baru') }}" class="{{ $kelasInput }}">
                     @error('harga_jual_baru')
+                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+                <div>
+                    <label for="kategori_baru" class="mb-1.5 block text-sm text-gray-600">Kategori</label>
+                    <select id="kategori_baru" name="kategori_baru" required class="{{ $kelasInput }}">
+                        <option value="">Pilih kategori</option>
+                        @foreach (\App\Models\Menu::KATEGORI as $k)
+                            <option value="{{ $k }}" @selected(old('kategori_baru') === $k)>{{ $k }}</option>
+                        @endforeach
+                    </select>
+                    @error('kategori_baru')
                         <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
                     @enderror
                 </div>
