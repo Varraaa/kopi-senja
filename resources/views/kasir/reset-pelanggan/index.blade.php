@@ -105,7 +105,6 @@
             <div class="bg-white p-6 rounded-2xl border border-gray-200/90 shadow-2xs space-y-5">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
                         <h2 class="text-base font-bold text-gray-900">Akun Pelanggan Terverifikasi</h2>
                     </div>
                     <span class="bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1 rounded-lg">Pelanggan
@@ -116,19 +115,18 @@
                 <div class="bg-gray-50 border border-gray-200/80 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
                         <p class="text-[10px] font-semibold tracking-wider text-gray-400 uppercase">Nomor Handphone</p>
-                        <p class="text-base font-bold text-gray-900 mt-1">{{ $pelanggan->username }}</p>
+                        <p class="text-base font-bold text-gray-900 mt-1">{{ $pelanggan->nomorHp }}</p>
                     </div>
                     <div>
                         <p class="text-[10px] font-semibold tracking-wider text-gray-400 uppercase">Tanggal Terdaftar</p>
                         <p class="text-sm font-semibold text-gray-800 mt-1">
-                            {{ $pelanggan->dibuatPada ? \Carbon\Carbon::parse($pelanggan->dibuatPada)->translatedFormat('d F Y') : '-' }}
+                            {{ $pelanggan->created_at ? $pelanggan->created_at->translatedFormat('d F Y') : '-' }}
                         </p>
                     </div>
                     <div>
                         <p class="text-[10px] font-semibold tracking-wider text-gray-400 uppercase">Status Akun</p>
                         <span
                             class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                             Aktif
                         </span>
                     </div>
@@ -170,7 +168,7 @@
                         </div>
 
                         <p class="text-xs text-gray-600 leading-relaxed">
-                            Reset password pelanggan <strong class="text-gray-900">{{ $pelanggan->username }}</strong>?
+                            Reset password pelanggan <strong class="text-gray-900">{{ $pelanggan->nomorHp }}</strong>?
                             Password lama tidak akan berlaku lagi dan pelanggan wajib mengganti sandi saat login berikutnya.
                         </p>
 

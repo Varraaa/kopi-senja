@@ -21,12 +21,12 @@ class ResetPelangganController extends Controller
             // Bersihkan karakter non-angka (misal spasi atau strip)
             $nomorBersih = preg_replace('/[^0-9]/', '', $nomorHp);
 
-            // Cari akun dengan role 'Pelanggan' berdasarkan username (Nomor HP)
+            // Cari akun dengan role 'pelanggan' berdasarkan kolom nomorHp
             $pelanggan = User::whereRaw('LOWER(role) = ?', ['pelanggan'])
                 ->where(function ($q) use ($nomorHp, $nomorBersih) {
-                    $q->where('username', $nomorHp);
+                    $q->where('nomorHp', $nomorHp);
                     if ($nomorBersih !== '') {
-                        $q->orWhere('username', $nomorBersih);
+                        $q->orWhere('nomorHp', $nomorBersih);
                     }
                 })
                 ->first();
@@ -52,8 +52,8 @@ class ResetPelangganController extends Controller
             return back()->with('error', 'Kasir hanya diperbolehkan mereset password akun Pelanggan.');
         }
 
-        // Generate password sementara 6 karakter (huruf besar & angka agar mudah dibaca pelanggan)
-        $passwordSementara = strtoupper(Str::random(6));
+        // Password sementara 8 karakter (memenuhi aturan minimal 8), huruf besar & angka
+        $passwordSementara = strtoupper(Str::random(8));
 
         $user->update([
             'password'           => Hash::make($passwordSementara),
@@ -61,9 +61,9 @@ class ResetPelangganController extends Controller
         ]);
 
         return redirect()
-            ->route('kasir.reset-pelanggan.index', ['nomor_hp' => $user->username])
+            ->route('kasir.reset-pelanggan.index', ['nomor_hp' => $user->nomorHp])
             ->with('reset_berhasil', [
-                'nomor_hp' => $user->username,
+                'nomor_hp' => $user->nomorHp,
                 'password' => $passwordSementara,
             ]);
     }
