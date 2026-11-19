@@ -3,7 +3,7 @@
 @section('title', 'Reset Password Pelanggan')
 
 @section('content')
-    <div class="max-w-3xl mx-auto space-y-6">
+    <div class="max-w-3xl mx-auto space-y-3">
 
         <!-- Header Halaman -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -137,7 +137,7 @@
                     <p class="text-xs text-gray-500">Hanya lakukan reset atas permintaan langsung pelanggan yang
                         bersangkutan di gerai.</p>
 
-                    <button type="button" data-modal-target="modalKonfirmasiReset" data-modal-toggle="modalKonfirmasiReset"
+                    <button type="button" onclick="bukaModalReset()"
                         class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold rounded-xl transition shrink-0 cursor-pointer">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -150,41 +150,40 @@
 
             <!-- Modal Konfirmasi Reset Password -->
             <div id="modalKonfirmasiReset" tabindex="-1" aria-hidden="true"
-                class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full bg-gray-900/50">
-                <div class="relative p-4 w-full max-w-md max-h-full">
-                    <div class="relative bg-white rounded-2xl border border-gray-200 shadow-lg p-6 space-y-4">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center shrink-0">
-                                <svg class="w-5 h-5 text-gray-800" fill="none" viewBox="0 0 24 24"
-                                    stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
-                                </svg>
-                            </div>
-                            <div>
-                                <h3 class="text-base font-bold text-gray-900">Konfirmasi Reset Password</h3>
-                                <p class="text-xs text-gray-500">Dialog Verifikasi Kasir</p>
-                            </div>
+                onclick="if(event.target === this) tutupModalReset()"
+                class="!mt-0 hidden fixed inset-0 z-50 flex items-center justify-center bg-gray-900/50 backdrop-blur-[1px] p-4">
+                <div class="relative w-full max-w-md bg-white rounded-2xl border border-gray-200 shadow-lg p-6 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+                            </svg>
                         </div>
+                        <div>
+                            <h3 class="text-base font-bold text-gray-900">Konfirmasi Reset Password</h3>
+                            <p class="text-xs text-gray-500">Dialog Verifikasi Kasir</p>
+                        </div>
+                    </div>
 
-                        <p class="text-xs text-gray-600 leading-relaxed">
-                            Reset password pelanggan <strong class="text-gray-900">{{ $pelanggan->nomorHp }}</strong>?
-                            Password lama tidak akan berlaku lagi dan pelanggan wajib mengganti sandi saat login berikutnya.
-                        </p>
+                    <p class="text-xs text-gray-600 leading-relaxed">
+                        Reset password pelanggan <strong class="text-gray-900">{{ $pelanggan->nomorHp }}</strong>?
+                        Password lama tidak akan berlaku lagi dan pelanggan wajib mengganti sandi saat login berikutnya.
+                    </p>
 
-                        <div class="grid grid-cols-2 gap-2.5 pt-2">
-                            <button type="button" data-modal-hide="modalKonfirmasiReset"
-                                class="py-2.5 px-4 bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 text-xs font-semibold rounded-xl transition cursor-pointer">
-                                Kembali
+                    <div class="grid grid-cols-2 gap-2.5 pt-2">
+                        <button type="button" onclick="tutupModalReset()"
+                            class="py-2.5 px-4 bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 text-xs font-semibold rounded-xl transition cursor-pointer">
+                            Kembali
+                        </button>
+                        <form action="{{ route('kasir.reset-pelanggan.reset', $pelanggan->id_user) }}" method="POST">
+                            @csrf @method('PATCH')
+                            <button type="submit"
+                                class="w-full py-2.5 px-4 bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold rounded-xl transition cursor-pointer">
+                                Ya, Reset Password
                             </button>
-                            <form action="{{ route('kasir.reset-pelanggan.reset', $pelanggan->id_user) }}" method="POST">
-                                @csrf @method('PATCH')
-                                <button type="submit"
-                                    class="w-full py-2.5 px-4 bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold rounded-xl transition cursor-pointer">
-                                    Ya, Reset Password
-                                </button>
-                            </form>
-                        </div>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -206,6 +205,14 @@
     </div>
 
     <script>
+        function bukaModalReset() {
+            document.getElementById('modalKonfirmasiReset')?.classList.remove('hidden');
+        }
+
+        function tutupModalReset() {
+            document.getElementById('modalKonfirmasiReset')?.classList.add('hidden');
+        }
+
         function salinPassword() {
             const teks = document.getElementById('teksPasswordSementara')?.textContent.trim();
             if (!teks) return;
@@ -215,5 +222,11 @@
                 setTimeout(() => label.textContent = 'Salin Password', 2000);
             });
         }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                tutupModalReset();
+            }
+        });
     </script>
 @endsection
