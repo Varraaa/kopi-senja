@@ -73,7 +73,7 @@ class AuthController extends Controller
         $user = Auth::user();
         $user->update([
             'password'             => Hash::make($request->password),
-            'must_change_password' => false,
+            'mustChangePassword'   => false,
         ]);
 
         return $this->redirectBerdasarkanRole($user->role)
