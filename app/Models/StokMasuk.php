@@ -19,7 +19,7 @@ class StokMasuk extends Model
     protected function casts(): array
     {
         return [
-            'tanggal' => 'date',
+            'tanggal' => 'datetime',
             'jumlah' => 'float'
         ];
     }

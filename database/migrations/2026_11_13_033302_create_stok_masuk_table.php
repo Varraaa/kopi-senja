@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('stok_masuk', function (Blueprint $table) {
             $table->id('id_stok_masuk');
             $table->unsignedBigInteger('id_bahan');
-            $table->date('tanggal');
+            $table->dateTime('tanggal');
             $table->decimal('jumlah', 12, 2);
             $table->timestamps();
 
