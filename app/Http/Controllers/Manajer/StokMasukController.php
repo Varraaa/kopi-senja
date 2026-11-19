@@ -65,7 +65,7 @@ class StokMasukController extends Controller
             $jumlahFmt = number_format($validated['jumlah'], 0, ',', '.');
             $stokFmt   = number_format($bahan->stok, 0, ',', '.');
 
-            return "Penerimaan <strong>{$bahan->nama}</strong> sebanyak <strong>+{$jumlahFmt} {$bahan->satuanDasar}</strong> telah dicatat. Stok baru sekarang: <strong>{$stokFmt} {$bahan->satuanDasar}</strong>.";
+            return "Penerimaan <strong>" . e($bahan->nama) . "</strong> sebanyak <strong>+{$jumlahFmt} {$bahan->satuanDasar}</strong> telah dicatat. Stok baru sekarang: <strong>{$stokFmt} {$bahan->satuanDasar}</strong>.";
         });
 
         // Kembali ke halaman stok masuk dengan notifikasi berhasil

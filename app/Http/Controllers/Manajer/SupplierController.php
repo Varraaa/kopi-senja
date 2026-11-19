@@ -4,24 +4,24 @@ namespace App\Http\Controllers\Manajer;
 
 use App\Http\Controllers\Controller;
 use App\Services\HargaSupplierService;
-use Throwable;
 
 class SupplierController extends Controller
 {
     public function __construct(protected HargaSupplierService $supplierService) {}
 
-    // Menjalankan sinkronisasi harga acuan bahan dari API Supplier
+    // Sinkron harga bahan dari Supplier. Gagal -> harga terakhir dipakai (fallback)
     public function sinkron()
     {
-        try {
-            $hasil = $this->supplierService->sinkronHarga();
+        $hasil = $this->supplierService->sinkron();
 
-            return back()->with(
-                'success',
-                "Sinkronisasi API Supplier berhasil: {$hasil['diperbarui']} harga bahan diperbarui, {$hasil['dilewati']} data dilewati."
-            );
-        } catch (Throwable $e) {
-            return back()->with('error', 'Sinkronisasi gagal: ' . $e->getMessage());
+        if ($hasil['status'] === 'berhasil') {
+            $dilewati = count($hasil['dilewati']);
+
+            return back()->with('success', "Sinkronisasi API Supplier berhasil: {$hasil['diperbarui']} harga bahan diperbarui, {$dilewati} data dilewati.");
         }
+
+        return back()
+            ->with('error', $hasil['pesan'])
+            ->with('supplier_offline', true);
     }
 }

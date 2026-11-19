@@ -44,8 +44,4 @@ class Bahan extends Model
         return $this->stok <= $this->batasMinimum;
     }
 
-    public function bahanTerpotong()
-    {
-        return $this->hasMany(PesananBahan::class, 'id_pesanan', 'id_pesanan');
-    }
 }
