@@ -29,9 +29,10 @@ class Bahan extends Model
         ];
     }
 
+    // has many memiliki banyak
     public function resep()
     {
-        return $this->hasMany(Resep::class, 'id_bahan', 'id_bahan');
+        return $this->hasMany(Resep::class, 'id_bahan', 'id_bahan'); 
     }
 
     public function stokMasuk()

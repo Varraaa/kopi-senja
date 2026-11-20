@@ -133,8 +133,8 @@ Hal yang di PDF ditandai "Anda tentukan sendiri", dan keputusan lain yang saya a
 | 9 | Laporan penjualan per menu, bahan menipis, margin per menu; hak akses; Kasir melihat menu tanpa resep, HPP, margin; Manajer tidak membuat pesanan | Ya | Dashboard Manajer: laporan penjualan per menu dengan pilihan periode, daftar bahan menipis, margin per menu. Login Kasir, buka alamat `/manajer/dashboard`, `/manajer/menu`, `/manajer/bahan`, `/manajer/stok-masuk` langsung: 403. Login Manajer, buka `/kasir/pesanan/buat` atau antrean langsung: 403. Halaman Buat Pesanan Kasir tidak menampilkan resep, HPP, atau margin (juga tidak di "view source") |
 | 10 | Data awal CSV: satuan dinormalkan, nama salah ketik dicocokkan, bahan tidak dikenal tidak diimpor, batas minimum awal 0 | Ya | Setelah `impor:data-awal`: semua satuan bahan hanya g/ml/pcs, batas minimum semua 0, resep Flat White berisi "Biji kopi arabika", resep Latte tanpa Susu oat, resep Mocha tanpa Sirup vanila |
 | 11 | Integrasi Supplier (dengan API key), fallback harga terakhir + tanggal | Ya | Dashboard Manajer, "Sinkronkan Harga Supplier": pesan hijau berisi jumlah harga diperbarui; harga dan tanggal di Bahan Baku berubah; harga jual menu tidak berubah. Ubah `SUPPLIER_API_KEY` di `.env` menjadi salah, jalankan `php artisan config:clear`, sinkron lagi: banner kuning dengan tanggal pembaruan harga terakhir, sistem tetap berjalan |
-| 12 | Akun pelanggan lengkap (APK) | **Tidak** | APK dan REST API belum dikerjakan. Yang sudah ada: akun Pelanggan di database dan reset password oleh Kasir (**Reset Password Pelanggan**) yang mengisi password sementara dan `mustChangePassword` |
-| 13 | Pelanggan (APK) memesan dengan memilih nomor meja; satu pesanan Baru | **Tidak** | Belum dikerjakan. Aturan satu pesanan Baru per pelanggan sudah ada di `PesananService` tetapi belum dapat diuji tanpa APK |
+| 12 | Akun pelanggan lengkap (APK) | **Tidak** | APK dan REST API tidak terkerjakan. Yang sudah ada: akun Pelanggan di database dan reset password oleh Kasir (**Reset Password Pelanggan**) yang mengisi password sementara dan `mustChangePassword` |
+| 13 | Pelanggan (APK) memesan dengan memilih nomor meja; satu pesanan Baru | **Tidak** | Tidak terkerjakan. Aturan satu pesanan Baru per pelanggan sudah ada di `PesananService` tetapi belum dapat diuji tanpa APK |
 | 14 | Pelanggan (APK) memantau status dan struk pesanannya sendiri | **Tidak** | Belum dikerjakan |
 
 Aturan lain yang dikerjakan di web: Kasir dan Manajer dapat login, logout, dan mengganti password sendiri (menu "Ganti Password" di sidebar).
@@ -150,6 +150,21 @@ Aturan lain yang dikerjakan di web: Kasir dan Manajer dapat login, logout, dan m
 
 
 ## 9. Belum selesai / keterbatasan
+
+- **APK Android dan REST API untuk Pelanggan tidak dikerjakan**, sehingga butir 12, 13, dan 14 tidak saya klaim. Folder `/apk` kosong.
+- Fitur opsional O1, O3, O4, dan O5 tidak dikerjakan.
+- Belum ada pengujian otomatis; semua pengujian dilakukan manual lewat tampilan web.
+- Laporan penjualan per menu memakai harga normal (sebelum diskon happy hour).
+
+
+## 10. Referensi dan bantuan
+
+- **Claude (AI, Anthropic):** membantu menyusun perancangan, kerangka controller, service pesanan dan stok, perintah impor CSV beserta pencocokan nama bahan, integrasi Supplier, fitur happy hour. Saya menjalankan dan menguji hasilnya sendiri. Bug yang saya temukan saat pengujian (sinkron Supplier yang melaporkan berhasil padahal harga tidak tersimpan, nomor HP dan tanggal daftar kosong di halaman reset password pelanggan, perintah impor yang tidak terdaftar) dilaporkan kembali dan diperbaiki.
+- **Claude (AI, Gemini):** membantu menyusun rancangan UI, menjelaskan beberapa syntax code yang asing bagi saya, membantu menjelaskan flow dan struktur yang benar
+pada studi kasus projek kafe ini.
+- **Dokumentasi Laravel** (laravel.com/docs) membantu pemahaman untuk basic syntax, route, dan controller.
+- **Flowbite dan Tailwind CSS** (flowbite.com, tailwindcss.com) untuk komponen tampilan.
+- **Dokumen soal UKK** (Lampiran A dan B) sebagai acuan aturan bisnis, butir penerimaan, dan struktur README.
 
 
 

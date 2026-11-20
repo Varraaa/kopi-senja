@@ -49,7 +49,7 @@ class ImporDataAwal extends Command
 
         $this->info($dry ? 'MODE SIMULASI (tidak ada yang disimpan)' : 'Mengimpor data awal...');
 
-        // Satu transaksi: gagal di tengah jalan = semuanya dibatalkan
+        // Satu transaksi data csv (menyimpan): gagal di tengah jalan = semuanya dibatalkan
         DB::beginTransaction();
         try {
             $this->imporBahan($bahanCsv);

@@ -28,7 +28,7 @@ class HappyHour
 
         $hm = $w->setTimezone(new DateTimeZone(self::ZONA_WAKTU))->format('Hi');
 
-        return $hm >= self::MULAI && $hm < self::SELESAI;
+        return $hm >= self::MULAI && $hm < self::SELESAI; //perbandingan, < 16.00 diskon mati
     }
 
     /**

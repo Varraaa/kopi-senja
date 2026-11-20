@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Auth;
 class PesananController extends Controller
 {
     
-    // Menyuntikkan PesananService ke dalam controller (Dependency Injection)
+    // Otomatis menyuntikkan PesananService agar siap dipakai di semua fungsi controller ini
     public function __construct(protected PesananService $pesananService)
     {
     }
