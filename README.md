@@ -35,6 +35,7 @@ Untuk **Windows**. Persyarratan: PHP 8.5, Composer, dan MySQL.
 
 ```terminal
 composer install
+npm install
 copy .env.example .env
 php artisan key:generate
 ```
