@@ -33,16 +33,16 @@ Alur kerja yang dibangun:
 
 Untuk **Windows**. Persyaratan: PHP 8.5, Composer, dan MySQL.
 
-```terminal
+==========================
 composer install
 npm install
 copy .env.example .env
 php artisan key:generate
-```
+==========================
 
 1. Buat database kosong bernama kopi-senja di MySQL.
 2. Ubah .env:
-   ```
+=================================
    DB_CONNECTION=mysql
    DB_HOST=127.0.0.1
    DB_PORT=3306
@@ -50,22 +50,25 @@ php artisan key:generate
    DB_USERNAME=<user MySQL>
    DB_PASSWORD=<password MySQL>
    APP_TIMEZONE=Asia/Jakarta
-   ```
+=================================
+
 3. Isi alamat layanan supplier dan API key di .env:
-    ```
+===================================================================
     SUPPLIER_BASE_URL=https://ukksmkn1katapang.next-it.co.id/kafe
     SUPPLIER_API_KEY=lVWMc6V2SXhkeXjRMioax61WUuRhy2VW
     SUPPLIER_API_KEY_HEADER=X-API-Key
     SUPPLIER_TIMEOUT=5
-   ```
+===================================================================
+
 4. Jalankan berurutan
-    ```terminal
+=========================================================================================
    php artisan migrate:fresh                       # membuat semua tabel
    php artisan db:seed --class=AkunSeeder          # akun uji Manajer, Kasir, Pelanggan
    php artisan impor:data-awal                     # impor data awal CSV
    php artisan db:seed --class=DemoSeeder          # data demo (stok Susu UHT = 300 ml)
    php artisan serve
-   ```
+=========================================================================================
+
 5. Buka `http://localhost:8000` di browser.
 
 Cek hasil impor sebelum menyimpan: `php artisan impor:data-awal --dry-run` (tidak menyimpan apa pun, hanya menampilkan laporan).
