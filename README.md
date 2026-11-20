@@ -31,7 +31,7 @@ Alur kerja yang dibangun:
 
 ## 3. Cara menjalankan server
 
-Untuk **Windows**. Persyarratan: PHP 8.5, Composer, dan MySQL.
+Untuk **Windows**. Persyaratan: PHP 8.5, Composer, dan MySQL.
 
 ```terminal
 composer install
