@@ -18,23 +18,23 @@ class PesananController extends Controller
     {
     }
 
-    // Menampilkan halaman POS (Buat Pesanan) beserta katalog menu dan status ketersediaannya
+    // Menampilkan halaman POS (Buat Pesanan) beserta katalog menu yang aktif & siap dijual
     public function create()
     {
-        // Ambil semua menu beserta relasi resep & bahannya, lalu tentukan status ketersediaannya
+        // Ambil hanya menu yang berstatus aktif dan sudah memiliki resep
         $menus = Menu::with(['resep.bahan'])
-            ->orderByDesc('aktif')
+            ->where('aktif', true)
+            ->whereHas('resep')
             ->orderBy('nama')
             ->get()
             ->map(function ($menu) {
-                $punyaResep = $menu->resep->isNotEmpty();
-                $stokCukup  = $punyaResep && $menu->resep->every(
+                $stokCukup = $menu->resep->every(
                     fn ($r) => $r->bahan && $r->bahan->stok >= $r->takaran
                 );
 
-                // Tandai menu bisa dipesan hanya jika menu aktif dan seluruh bahan resep mencukupi
-                $menu->bisa_dipesan = $menu->aktif && $stokCukup;
-                $menu->status_label = !$menu->aktif ? 'Nonaktif' : (!$stokCukup ? 'Habis' : 'Tersedia');
+                // Tandai menu bisa dipesan hanya jika seluruh bahan resep mencukupi
+                $menu->bisa_dipesan = $stokCukup;
+                $menu->status_label = !$stokCukup ? 'Habis' : 'Tersedia';
 
                 return $menu;
             });

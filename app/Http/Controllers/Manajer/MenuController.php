@@ -39,10 +39,9 @@ class MenuController extends Controller
             : collect();
 
         return view('manajer.menu.index', compact('daftar', 'dipilih', 'bahanTersedia', 'kata', 'filter'));
-
     }
 
-    // Tambah menu baru (resep diisi sesudahnya)
+    // Tambah menu baru (otomatis nonaktif karena resep diisi sesudahnya)
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -62,15 +61,14 @@ class MenuController extends Controller
             'nama'      => trim($data['nama_baru']),
             'kategori'  => $data['kategori_baru'],
             'hargaJual' => $data['harga_jual_baru'],
-            'aktif'     => true,
+            'aktif'     => false,
         ]);
 
         return redirect()->route('manajer.menu.index', ['menu' => $menu->id_menu])
-            ->with('berhasil', 'Menu ditambahkan. Silakan isi resepnya.');
+            ->with('berhasil', 'Menu ditambahkan (Nonaktif). Silakan isi resepnya agar menu aktif.');
     }
 
     // Simpan perubahan nama, harga jual, dan status aktif
-    // (pesanan lama tetap memakai harga snapshot; menu tidak dihapus, hanya dinonaktifkan)
     public function update(Request $request, Menu $menu)
     {
         $data = $request->validate([
@@ -86,11 +84,19 @@ class MenuController extends Controller
             'hargaJual.min'      => 'Harga jual tidak boleh negatif.',
         ]);
 
+        $inginAktif = $request->boolean('aktif');
+        $punyaResep = $menu->resep()->exists();
+
+        // Tolak jika manajer mencoba mengaktifkan menu yang belum memiliki resep
+        if ($inginAktif && !$punyaResep) {
+            return back()->with('error', 'Menu tidak dapat diaktifkan sebelum memiliki minimal 1 bahan resep.');
+        }
+
         $menu->update([
             'nama'      => trim($data['nama']),
             'kategori'  => $data['kategori'],
             'hargaJual' => $data['hargaJual'],
-            'aktif'     => $request->boolean('aktif'),   // switch mati = tidak terkirim = false
+            'aktif'     => $inginAktif,
         ]);
 
         return back()->with('berhasil', 'Perubahan menu disimpan.');
@@ -109,7 +115,6 @@ class MenuController extends Controller
             'takaran.gt'        => 'Takaran harus lebih dari 0.',
         ]);
 
-        // Tabel resep berkunci gabungan, jadi memakai query langsung (bukan ->save() pada model)
         $baris = Resep::where('id_menu', $menu->id_menu)->where('id_bahan', $data['id_bahan']);
 
         if ($baris->exists()) {
@@ -121,7 +126,14 @@ class MenuController extends Controller
                 'id_bahan' => $data['id_bahan'],
                 'takaran'  => $data['takaran'],
             ]);
-            $pesan = 'Bahan ditambahkan ke resep.';
+
+            // Otomatis aktifkan menu begitu resep ditambahkan
+            if (!$menu->aktif) {
+                $menu->update(['aktif' => true]);
+                $pesan = 'Bahan ditambahkan ke resep dan menu otomatis diaktifkan.';
+            } else {
+                $pesan = 'Bahan ditambahkan ke resep.';
+            }
         }
 
         return back()->with('berhasil', $pesan);
@@ -131,6 +143,12 @@ class MenuController extends Controller
     public function hapusResep(Menu $menu, Bahan $bahan)
     {
         Resep::where('id_menu', $menu->id_menu)->where('id_bahan', $bahan->id_bahan)->delete();
+
+        // Jika resep menjadi kosong setelah dihapus, otomatis nonaktifkan kembali menunya
+        if (!$menu->resep()->exists() && $menu->aktif) {
+            $menu->update(['aktif' => false]);
+            return back()->with('berhasil', "{$bahan->nama} dihapus. Resep kosong sehingga menu otomatis dinonaktifkan.");
+        }
 
         return back()->with('berhasil', "{$bahan->nama} dihapus dari resep.");
     }
