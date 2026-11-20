@@ -6,11 +6,6 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 
-/**
- * Fitur opsional O2: promo happy hour.
- * Diskon 20% untuk item kategori Minuman, pesanan dibuat pukul 14.00 sampai SEBELUM 16.00 (WIB).
- * Service 5% dan pajak 10% dihitung dari subtotal SETELAH diskon.
- */
 class HappyHour
 {
     public const KATEGORI    = 'Minuman';

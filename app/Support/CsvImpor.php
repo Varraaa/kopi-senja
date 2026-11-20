@@ -6,7 +6,6 @@ use RuntimeException;
 
 /**
  * Alat pembersih data CSV: baca berkas, rapikan nama, normalkan satuan, ubah angka, cocokkan nama.
- * Murni PHP (tanpa database) supaya mudah diuji.
  */
 class CsvImpor
 {

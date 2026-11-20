@@ -40,8 +40,8 @@ copy .env.example .env
 php artisan key:generate
 ```
 
-1. Buat database kosong bernama `kopi-senja` di MySQL.
-2. Ubah `.env`:
+1. Buat database kosong bernama kopi-senja di MySQL.
+2. Ubah .env:
    ```
    DB_CONNECTION=mysql
    DB_HOST=127.0.0.1
@@ -51,7 +51,7 @@ php artisan key:generate
    DB_PASSWORD=<password MySQL>
    APP_TIMEZONE=Asia/Jakarta
    ```
-3. Isi alamat layanan supplier dan API key di `.env`:
+3. Isi alamat layanan supplier dan API key di .env:
     ```
     SUPPLIER_BASE_URL=https://ukksmkn1katapang.next-it.co.id/kafe
     SUPPLIER_API_KEY=lVWMc6V2SXhkeXjRMioax61WUuRhy2VW
