@@ -23,7 +23,7 @@ Alur kerja yang dibangun:
 
 | Bagian | Teknologi | Alasan |
 |---|---|---|
-| Server dan web | PHP 8.5, Laravel 13, Blade | Routing, validasi, Eloquent, dan transaksi database tersedia lengkap |
+| Web | PHP 8.5, Laravel 13, Blade | Routing, validasi, Eloquent, dan transaksi database tersedia lengkap |
 | Database | MySQL | Mendukung transaksi dan `lockForUpdate`, sehingga stok aman saat ada pesanan bersamaan |
 | Tampilan | Tailwind CSS dan Flowbite | Tampilan desktop yang rapi dan cepat dibuat |
 | Integrasi | HTTP client Laravel (timeout dan retry) | Memanggil layanan Supplier dan menangani layanan yang mati |
