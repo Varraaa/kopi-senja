@@ -66,21 +66,21 @@ php artisan key:generate
    php artisan db:seed --class=DemoSeeder          # data demo (stok Susu UHT = 300 ml)
    php artisan serve
    ```
-5. Buka `http://localhost:8000` di browser.
+5. Buka http://localhost:8000 di browser.
 
-Cek hasil impor sebelum menyimpan: `php artisan impor:data-awal --dry-run` (tidak menyimpan apa pun, hanya menampilkan laporan).
+Cek hasil impor sebelum menyimpan: php artisan impor:data-awal --dry-run (tidak menyimpan apa pun, hanya menampilkan laporan).
 
 ## 4. Cara memasang APK
 
-**Tidak terkerjakaan.** Folder `/apk` belum berisi berkas APK karena aplikasi Android Pelanggan tidak dikerjakan.
+**Tidak terkerjakaan.** Folder /apk belum berisi berkas APK karena aplikasi Android Pelanggan tidak dikerjakan.
 
 ## 5. Akun uji
 
 | Peran | Login | Password | Keterangan |
 |---|---|---|---|
-| Manajer | username `manajer` | `manajer123` | Web |
-| Kasir | username `kasir` | `kasir123` | Web |
-| Pelanggan | nomor HP `081234567890` | `pelanggan123` | Akun sudah ada di database, tetapi Akun ini dipakai untuk menguji fitur reset password oleh Kasir, karena untuk APK tidak sempat diimplementasikan |
+| Manajer | username = manajer | manajer123 | Web |
+| Kasir | username = kasir | kasir123 | Web |
+| Pelanggan | nomor HP 081234567890 | pelanggan123 | Akun sudah ada di database, tetapi Akun ini dipakai untuk menguji fitur reset password oleh Kasir, karena untuk APK tidak sempat diimplementasikan |
 
 
 ## 6. Letak berkas
