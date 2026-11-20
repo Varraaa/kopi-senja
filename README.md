@@ -72,7 +72,7 @@ Cek hasil impor sebelum menyimpan: php artisan impor:data-awal --dry-run (tidak 
 
 ## 4. Cara memasang APK
 
-**Tidak terkerjakaan.** Folder /apk belum berisi berkas APK karena aplikasi Android Pelanggan tidak dikerjakan.
+**Tidak sempat diimplementasikan.** Folder /apk belum berisi berkas APK karena aplikasi Android Pelanggan tidak sempat diimplementasikan.
 
 ## 5. Akun uji
 
