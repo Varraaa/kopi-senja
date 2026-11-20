@@ -139,7 +139,7 @@
                                 <td class="px-4 py-3.5 text-right">
                                     <span
                                         class="font-bold text-gray-900">
-                                        Rp{{ rtrim(rtrim(number_format($b->hargaPerSatuanDasar, 2, ',', '.'), '0'), ',') }}
+                                        Rp{{ rtrim(rtrim(number_format($b->hargaPerSatuanDasar, 4, ',', '.'), '0'), ',') }}
                                     </span>
                                     <span class="text-xs text-gray-400">/ {{ $b->satuanDasar }}</span>
                                 </td>

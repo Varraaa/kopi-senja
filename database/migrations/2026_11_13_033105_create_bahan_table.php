@@ -17,7 +17,7 @@ return new class extends Migration
             $table->enum('satuanDasar', ['g', 'ml', 'pcs']);
             $table->decimal('stok', 12, 2)->default(0);
             $table->decimal('batasMinimum', 12, 2)->default(0);
-            $table->decimal('hargaPerSatuanDasar', 12, 2)->default(0);
+            $table->decimal('hargaPerSatuanDasar', 14, 4)->default(0);
             $table->timestamp('hargaDiperbaruiPada')->nullable();
             $table->timestamps();
         });
