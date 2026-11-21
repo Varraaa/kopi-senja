@@ -71,7 +71,7 @@
                 <div class="text-3xl font-bold text-gray-900 tracking-tight">
                     {{ number_format($marginRataRata ?? 0, 1) }}%
                 </div>
-                <p class="text-xs text-gray-500 mt-2">Rata-rata tertimbang margin menu</p>
+                <p class="text-xs text-gray-500 mt-2">Rata-rata margin menu</p>
             </div>
         </div>
 
