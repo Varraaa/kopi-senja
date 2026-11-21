@@ -47,8 +47,8 @@ php artisan key:generate
    DB_HOST=127.0.0.1
    DB_PORT=3306
    DB_DATABASE=kopi-senja
-   DB_USERNAME=<user MySQL>
-   DB_PASSWORD=<password MySQL>
+   DB_USERNAME=(user MySQL)
+   DB_PASSWORD=(password MySQL)
    APP_TIMEZONE=Asia/Jakarta
    ```
 3. Isi alamat layanan supplier dan API key di .env:
