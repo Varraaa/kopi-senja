@@ -39,10 +39,10 @@ class PesananController extends Controller
                 return $menu;
             });
 
-        // Generate format nomor antrean pesanan berikutnya hari ini (#ORD-YYYYMMDD-XXX)
-        $jumlahHariIni   = Pesanan::whereDate('dibuatPada', today())->count() + 1;
-        $nomorBerikutnya = '#ORD-' . now()->format('Ymd') . '-' . str_pad($jumlahHariIni, 3, '0', STR_PAD_LEFT);
-        $nomorSingkat    = '#ORD-' . str_pad($jumlahHariIni, 3, '0', STR_PAD_LEFT);
+        // Buat nomor pesanan berikutnya dari ID pesanan terbesar + 1 (format #ORD-tanggal-urutan 3 digit)
+        $nomorUrut       = (Pesanan::max('id_pesanan') ?? 0) + 1;
+        $nomorBerikutnya = '#ORD-' . now()->format('Ymd') . '-' . str_pad($nomorUrut, 3, '0', STR_PAD_LEFT);
+        $nomorSingkat    = '#ORD-' . str_pad($nomorUrut, 3, '0', STR_PAD_LEFT);
 
         // O2: tampilkan penanda dan hitung diskon di pratinjau bila sedang happy hour
         $happyHour = HappyHour::aktif();
