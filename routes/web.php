@@ -28,7 +28,7 @@ Route::get('/', function () {
 // Rute tamu (belum login)
 Route::middleware('guest')->controller(AuthController::class)->group(function () {
     Route::get('/login', 'showLogin')->name('login');
-    Route::post('/login', 'login')->name('login.proses');
+    Route::post('/login', 'login')->middleware('throttle:4,1')->name('login.proses');
 });
 
 // Rute wajib login (hak akses berhasil login)
