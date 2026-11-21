@@ -90,12 +90,13 @@ class AntreanController extends Controller
             return back()->with('error', 'Perubahan status pesanan tidak valid.');
         }
 
-        return back()->with('success', "Status pesanan #ORD-{$pesanan->id_pesanan} diperbarui menjadi {$validated['status']}.");
+        $kode = '#ORD-' . $pesanan->dibuatPada->format('Ymd') . '-' . str_pad($pesanan->id_pesanan, 3, '0', STR_PAD_LEFT);
+
+        return back()->with('success', "Status pesanan {$kode} diperbarui menjadi {$validated['status']}.");
     }
 
     
     // Membatalkan pesanan berstatus 'Baru' dan mengembalikan stok bahan baku via PesananService
-
     public function batalkan(Pesanan $pesanan)
     {
         // Jalankan pembatalan & rollback stok bahan di dalam PesananService
@@ -103,6 +104,9 @@ class AntreanController extends Controller
             return back()->with('error', 'Pesanan yang sudah diproses atau selesai tidak dapat dibatalkan.');
         }
 
-        return back()->with('success', "Pesanan #ORD-{$pesanan->id_pesanan} dibatalkan. Stok bahan baku telah dikembalikan otomatis ke gudang.");
+        $kode = '#ORD-' . $pesanan->dibuatPada->format('Ymd') . '-' . str_pad($pesanan->id_pesanan, 3, '0', STR_PAD_LEFT);
+
+
+        return back()->with('success', "Pesanan {$kode} dibatalkan. Stok bahan baku telah dikembalikan otomatis ke gudang.");
     }
 }
