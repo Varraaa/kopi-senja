@@ -49,6 +49,7 @@ class ImporDataAwal extends Command
 
         $this->info($dry ? 'MODE SIMULASI (tidak ada yang disimpan)' : 'Mengimpor data awal...');
 
+        // Buka transaksi database
         // Satu transaksi data csv (menyimpan): gagal di tengah jalan = semuanya dibatalkan
         DB::beginTransaction();
         try {
@@ -58,6 +59,7 @@ class ImporDataAwal extends Command
 
             $tanpaResep = Menu::doesntHave('resep')->pluck('nama')->all();
 
+            // Jika mode simulasi, dibatalkan. Jika mode impor, disimpan permanen.
             $dry ? DB::rollBack() : DB::commit();
         } catch (\Throwable $e) {
             DB::rollBack();
