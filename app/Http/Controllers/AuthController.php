@@ -27,7 +27,7 @@ class AuthController extends Controller
         ]);
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
-            // Pengaman: web hanaya untuk Manajer dan Kasir
+            // Pengaman: web hanya untuk Manajer dan Kasir
             if (! in_array(strtolower(Auth::user()->role), ['kasir', 'manajer'], true)) {
                 Auth::logout();
                 $request->session()->invalidate();

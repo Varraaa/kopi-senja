@@ -106,7 +106,6 @@ class AntreanController extends Controller
 
         $kode = '#ORD-' . $pesanan->dibuatPada->format('Ymd') . '-' . str_pad($pesanan->id_pesanan, 3, '0', STR_PAD_LEFT);
 
-
         return back()->with('success', "Pesanan {$kode} dibatalkan. Stok bahan baku telah dikembalikan otomatis ke gudang.");
     }
 }
