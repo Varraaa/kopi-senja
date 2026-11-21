@@ -97,7 +97,7 @@ Cek hasil impor sebelum menyimpan: php artisan impor:data-awal --dry-run (tidak 
 
 Hal yang di PDF ditandai "Anda tentukan sendiri", dan keputusan lain yang saya ambil:
 
-- **Login staf:** Kasir dan Manajer memakai username dan password. Pelanggan memakai nomor HP. Login dibatasi 4 percobaan per menit per IP
+- **Login staf:** Kasir dan Manajer memakai username dan password. Pelanggan memakai nomor HP. Login dibatasi 4 percobaan per menit per IP.
 - **Format nomor HP pelanggan:** hanya angka, 10 sampai 15 digit, dan unik (kolom nomorHp bersifat unik dan maksimal 15 karakter). Penolakan nomor yang salah format akan diterapkan pada pendaftaran lewat API, namun tidak sempat dikerjakan. Untuk uji, akun Pelanggan disiapkan lewat AkunSeeder dengan nomor 081234567890, dan dipakai untuk menguji reset password oleh Kasir.
 - **Menu tidak dihapus**, hanya dinonaktifkan dan diaktifkan kembali, agar riwayat pesanan tetap utuh. Bahan juga tidak dapat dihapus.
 - **Menu tanpa resep** tidak dapat dipesan dan ditampilkan sebagai Habis, sama seperti menu yang bahannya kurang dari satu porsi.
