@@ -60,7 +60,7 @@ class PesananService
                     $subtotalMinuman += $menu->hargaJual * $item['qty'];
                 }
 
-                // menjumlahkan kebutuhan antar item (butir inti 4)
+                // Menjumlahkan kebutuhan setiap bahan baku dari semua item pesanan (butir inti 4)
                 foreach ($menu->resep as $resep) {
                     $idBahan = $resep->id_bahan;
                     $kebutuhanBahan[$idBahan] = ($kebutuhanBahan[$idBahan] ?? 0) + ($resep->takaran * $item['qty']);
@@ -75,7 +75,7 @@ class PesananService
 
             $bahanKurang = [];
 
-            // Membandingkan total kebutuhan satu bahan baku dengan stok (butir inti 4)
+            // Membandingkan total kebutuhan satu bahan baku dari semua item pesanan dengan stok bahan itu (butir inti 4)
             foreach ($kebutuhanBahan as $idBahan => $dibutuhkan) {
                 $bahan    = $stokBahanDb->get($idBahan);
                 $tersedia = $bahan ? $bahan->stok : 0;
