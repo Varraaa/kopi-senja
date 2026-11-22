@@ -91,7 +91,7 @@ class MenuController extends Controller
         if ($inginAktif && !$punyaResep) {
             return back()->with('error', 'Menu tidak dapat diaktifkan sebelum memiliki minimal 1 bahan resep.');
         }
-
+        // Update perubahan harga menu (butir inti 7)
         $menu->update([
             'nama'      => trim($data['nama']),
             'kategori'  => $data['kategori'],

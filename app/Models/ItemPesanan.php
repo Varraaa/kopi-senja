@@ -35,6 +35,7 @@ class ItemPesanan extends Model
         return $this->belongsTo(Menu::class, 'id_menu', 'id_menu');
     }
 
+    // Menghitung harga satu baris item
     public function hitungSubtotalItem(): float
     {
         return round($this->jumlahPorsi * $this->hargaJualSaatPesan, 2);

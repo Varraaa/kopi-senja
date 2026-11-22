@@ -54,6 +54,7 @@ class PesananService
                     ];
                 }
 
+                // Hitung subtotal (butir inti 7)
                 $subtotal += $menu->hargaJual * $item['qty'];
 
                 if ($menu->kategori === HappyHour::KATEGORI) {
@@ -103,9 +104,10 @@ class PesananService
 
             // O2 Happy hour (14.00 s/d sebelum 16.00 WIB): diskon 20% untuk kategori Minuman.
             // Service 5% dan pajak 10% dihitung dari subtotal setelah diskon.
+            // (Butir inti 7)
             $tagihan = HappyHour::hitungTagihan($subtotal, $subtotalMinuman, HappyHour::aktif($waktu));
 
-            // Simpan data utama pesanan
+            // Simpan data utama pesanan (butir inti 7)
             $pesanan = Pesanan::create([
                 'id_user'       => $idUser,
                 'nomorMeja'     => $nomorMeja,
@@ -123,6 +125,7 @@ class PesananService
             foreach ($items as $item) {
                 $menu = $menus->get($item['id_menu']);
 
+                // (butir inti 7)
                 ItemPesanan::create([
                     'id_pesanan'         => $pesanan->id_pesanan,
                     'id_menu'            => $menu->id_menu,
