@@ -60,6 +60,7 @@ class PesananService
                     $subtotalMinuman += $menu->hargaJual * $item['qty'];
                 }
 
+                // menjumlahkan kebutuhan antar item (butir inti 4)
                 foreach ($menu->resep as $resep) {
                     $idBahan = $resep->id_bahan;
                     $kebutuhanBahan[$idBahan] = ($kebutuhanBahan[$idBahan] ?? 0) + ($resep->takaran * $item['qty']);
@@ -74,6 +75,7 @@ class PesananService
 
             $bahanKurang = [];
 
+            // Membandingkan total kebutuhan satu bahan baku dengan stok (butir inti 4)
             foreach ($kebutuhanBahan as $idBahan => $dibutuhkan) {
                 $bahan    = $stokBahanDb->get($idBahan);
                 $tersedia = $bahan ? $bahan->stok : 0;
@@ -89,7 +91,7 @@ class PesananService
                 }
             }
 
-            // Batalkan transaksi jika ada bahan baku yang kurang
+            // Menolak transaksi dan melaporkan bahan yang kurang (butir inti 4)
             if (!empty($bahanKurang)) {
                 return [
                     'sukses' => false,

@@ -59,10 +59,10 @@ class PesananController extends Controller
         return view('kasir.pesanan.create', compact('menus', 'menuJs', 'nomorBerikutnya', 'nomorSingkat', 'happyHour'));
     }
 
-    // Memvalidasi input dari form POS dan menyerahkan proses transaksi ke PesananService
+    // Memvalidasi input dari form POS dan menyerahkan proses transaksi ke PesananService (butir inti 4)
     public function store(Request $request)
     {
-        // Validasi struktur request form pesanan
+        // Validasi struktur request form pesanan (butir inti 4)
         $validated = $request->validate([
             'nomorMeja'       => ['required', 'integer', 'between:1,10'],
             'metodeBayar'     => ['required', 'in:Tunai,QRIS'],
@@ -71,15 +71,15 @@ class PesananController extends Controller
             'items.*.qty'     => ['required', 'integer', 'min:1'],
         ]);
 
-        // Jalankan pembuatan pesanan & pemotongan stok melalui PesananService
+        // Jalankan pembuatan pesanan & pemotongan stok melalui PesananService (butir inti 4)
         $hasil = $this->pesananService->buatPesanan(
-            Auth::id(),
+            Auth::id(), //ID user yang sedang login (kasir)
             (int) $validated['nomorMeja'],
             $validated['metodeBayar'],
             $validated['items']
         );
 
-        // Jika stok bahan baku kurang, kembalikan ke halaman POS beserta rincian bahan yang kurang
+        // Jika stok bahan baku kurang, kembalikan ke halaman POS beserta rincian bahan yang kurang (butir inti 4)
         if (!$hasil['sukses']) {
             return back()
                 ->withInput()

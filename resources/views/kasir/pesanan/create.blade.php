@@ -184,7 +184,7 @@
             </form>
         </div>
 
-        <!-- Alert Validasi Stok Kurang -->
+        <!-- Alert Validasi Stok Kurang (butir inti 4) -->
         @if (session('stok_kurang'))
             <div id="statusTransaksi" class="bg-white p-5 rounded-2xl border border-red-200 shadow-2xs space-y-4">
                 <div class="flex justify-between items-center">
@@ -206,6 +206,7 @@
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-100">
+                            {{-- (butir inti 4) --}}
                             @foreach (session('stok_kurang') as $k)
                                 <tr>
                                     <td class="px-3 py-2 font-semibold text-gray-900">{{ $k['nama'] }}</td>
