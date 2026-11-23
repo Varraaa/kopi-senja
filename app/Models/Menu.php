@@ -27,6 +27,7 @@ class Menu extends Model
         ];
     }
 
+    // satu menu memiliki banyak baris resep
     public function resep()
     {
         return $this->hasMany(Resep::class, 'id_menu', 'id_menu');

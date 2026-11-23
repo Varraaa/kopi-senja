@@ -28,7 +28,7 @@ class BahanController extends Controller
         return view('manajer.bahan.index', compact('bahans', 'totalBahan', 'totalMenipis', 'valuasiStok', 'tanggalHarga'));   
     }
 
-    // Menyimpan bahan baku baru dari modal + Tambah Bahan
+    // Menyimpan bahan baku baru dari modal + Tambah Bahan (kelola bahan baku)
     public function store(Request $request)
     {
         $validated = $request->validate([

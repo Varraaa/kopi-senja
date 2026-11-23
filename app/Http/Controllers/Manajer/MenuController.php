@@ -19,7 +19,7 @@ class MenuController extends Controller
             ? $request->query('filter')
             : 'semua';
 
-        $daftar = Menu::with('resep.bahan')
+        $daftar = Menu::with('resep.bahan') // menu beserta daftar resep, dan tiap resep beserta bahannya
             ->when($kata !== '', fn ($q) => $q->where('nama', 'like', "%{$kata}%"))
             ->when($filter === 'aktif', fn ($q) => $q->where('aktif', true))
             ->when($filter === 'nonaktif', fn ($q) => $q->where('aktif', false))
@@ -84,6 +84,7 @@ class MenuController extends Controller
             'hargaJual.min'      => 'Harga jual tidak boleh negatif.',
         ]);
 
+        // menu (bisadinonaktifkan)
         $inginAktif = $request->boolean('aktif');
         $punyaResep = $menu->resep()->exists();
 
@@ -107,7 +108,7 @@ class MenuController extends Controller
     {
         $data = $request->validate([
             'id_bahan' => ['required', 'integer', Rule::exists('bahan', 'id_bahan')],
-            'takaran'  => ['required', 'numeric', 'gt:0'],
+            'takaran'  => ['required', 'numeric', 'gt:0'], //takaran tidak boleh 0
         ], [
             'id_bahan.required' => 'Pilih bahan terlebih dahulu.',
             'takaran.required'  => 'Takaran wajib diisi.',
@@ -118,10 +119,10 @@ class MenuController extends Controller
         $baris = Resep::where('id_menu', $menu->id_menu)->where('id_bahan', $data['id_bahan']);
 
         if ($baris->exists()) {
-            $baris->update(['takaran' => $data['takaran']]);
+            $baris->update(['takaran' => $data['takaran']]); // bahan sudah ada: ubah takaran
             $pesan = 'Takaran diperbarui.';
         } else {
-            Resep::create([
+            Resep::create([  // belum ada: tambah baris resep
                 'id_menu'  => $menu->id_menu,
                 'id_bahan' => $data['id_bahan'],
                 'takaran'  => $data['takaran'],

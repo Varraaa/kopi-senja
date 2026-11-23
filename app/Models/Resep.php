@@ -23,6 +23,7 @@ class Resep extends Model
         ];
     }
 
+    // satu baris resep ini milik satu menu, dan juga milik satu bahan
     public function menu()
     {
         return $this->belongsTo(Menu::class, 'id_menu', 'id_menu');
