@@ -159,7 +159,7 @@ class PesananService
         $transisiValid = ($pesanan->status === 'Baru' && $statusBaru === 'Diproses')
             || ($pesanan->status === 'Diproses' && $statusBaru === 'Selesai');
 
-        if (!$transisiValid) {
+        if (!$transisiValid) { // jika ada request dari baru ke selesai
             return false;
         }
 

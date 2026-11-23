@@ -23,18 +23,18 @@ class PesananController extends Controller
     {
         // Ambil hanya menu yang berstatus aktif dan sudah memiliki resep
         $menus = Menu::with(['resep.bahan'])
-            ->where('aktif', true)
-            ->whereHas('resep')
+            ->where('aktif', true) // hanya menu yang aktif
+            ->whereHas('resep') // hanya menu yang punya minimal satu baris resep (punya resep)
             ->orderBy('nama')
             ->get()
             ->map(function ($menu) {
+                // Cek apakah semua bahan di resep menu cukup untuk 1 porsi
                 $stokCukup = $menu->resep->every(
                     fn ($r) => $r->bahan && $r->bahan->stok >= $r->takaran
                 );
 
-                // Tandai menu bisa dipesan hanya jika seluruh bahan resep mencukupi
-                $menu->bisa_dipesan = $stokCukup;
-                $menu->status_label = !$stokCukup ? 'Habis' : 'Tersedia';
+                $menu->bisa_dipesan = $stokCukup; // Menu hanya bisa dipesan kalau stoknya cukup
+                $menu->status_label = !$stokCukup ? 'Habis' : 'Tersedia'; //label di pesanan
 
                 return $menu;
             });
@@ -67,7 +67,7 @@ class PesananController extends Controller
             'nomorMeja'       => ['required', 'integer', 'between:1,10'],
             'metodeBayar'     => ['required', 'in:Tunai,QRIS'],
             'items'           => ['required', 'array', 'min:1'],
-            'items.*.id_menu' => ['required', 'integer', 'exists:menu,id_menu'],
+            'items.*.id_menu' => ['required', 'integer', 'exists:menu,id_menu'], //menu harus ada
             'items.*.qty'     => ['required', 'integer', 'min:1'],
         ]);
 
