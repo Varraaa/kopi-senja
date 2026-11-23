@@ -66,7 +66,7 @@ class BahanController extends Controller
             'batasMinimum.min'      => 'Batas minimum tidak boleh kurang dari 0.',
         ]);
 
-        $bahan = Bahan::findOrFail($id);
+        $bahan = Bahan::findOrFail($id); //cari bahan dengan id itu di tabel bahan
         $bahan->update([
             'batasMinimum' => $validated['batasMinimum'],
         ]);

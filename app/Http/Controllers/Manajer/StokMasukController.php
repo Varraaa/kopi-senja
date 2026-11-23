@@ -50,14 +50,14 @@ class StokMasukController extends Controller
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            // Catat log transaksi ke tabel stok_masuk
+            // Catat riwayat transaksi stok masuk ke tabel stok_masuk
             StokMasuk::create([
                 'id_bahan' => $bahan->id_bahan,
                 'jumlah'   => $validated['jumlah'],
                 'tanggal'  => $validated['tanggal'],
             ]);
 
-            // Tambahkan jumlah masuk ke stok fisik bahan saat ini
+            // Tambahkan jumlah masuk ke stok fisik bahan saat ini (tambah stok bahan)
             $bahan->increment('stok', $validated['jumlah']);
             $bahan->refresh();
 
