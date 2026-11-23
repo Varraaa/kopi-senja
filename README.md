@@ -100,7 +100,7 @@ Hal yang di PDF ditandai "Anda tentukan sendiri", dan keputusan lain yang saya a
 - **Login staf:** Kasir dan Manajer memakai username dan password. Pelanggan memakai nomor HP. Login dibatasi 4 percobaan per menit per IP.
 - **Format nomor HP pelanggan:** hanya angka, 10 sampai 15 digit, dan unik (kolom nomorHp bersifat unik dan maksimal 15 karakter). Penolakan nomor yang salah format akan diterapkan pada pendaftaran lewat API, namun tidak sempat dikerjakan. Untuk uji, akun Pelanggan disiapkan lewat AkunSeeder dengan nomor 081234567890, dan dipakai untuk menguji reset password oleh Kasir.
 - **Menu tidak dihapus**, hanya dinonaktifkan dan diaktifkan kembali, agar riwayat pesanan tetap utuh. Bahan juga tidak dapat dihapus.
-- **Menu tanpa resep** tidak dapat dipesan dan ditampilkan sebagai Habis, sama seperti menu yang bahannya kurang dari satu porsi.
+- **Menu nonaktif atau tanpa resep** tidak ditampilkan di halaman Buat Pesanan dan ditolak server bila dikirim. Menu yang punya resep tetapi bahannya kurang dari satu porsi ditampilkan sebagai Habis.
 - **Perubahan harga:** harga jual saat pesanan dibuat disimpan di `item_pesanan.hargaJualSaatPesan`, dan `subtotal`, `diskon`, `serviceCharge`, `pajak`, `total` disimpan di tabel `pesanan`. Struk dan laporan membaca angka tersimpan, sehingga tidak berubah bila harga menu diubah.
 - **Pembatalan:** status menjadi `Dibatalkan` dan `dibatalkanPada` diisi. Stok dikembalikan dari tabel `pesanan_bahan` (catatan bahan yang dipotong pada pesanan itu). Pesanan batal tidak dihitung di laporan penjualan.
 - **Pesanan aman dari balapan:** pembuatan pesanan dan pembatalan berjalan dalam transaksi database, dan baris bahan dikunci (`lockForUpdate`) saat stok diperiksa dan dipotong.
