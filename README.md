@@ -150,9 +150,12 @@ Aturan lain yang dikerjakan di web: Kasir dan Manajer dapat login, logout, dan m
 | O5 | Reset password lewat email | Tidak |
 
 ## Pengerjaan Lanjutan Setelah Kulminasi
-1. Fitur Opsional 1 (Ukuran Reguler dan Large untuk kategori Minuman).
-2. Fitur Opsional 3 (Penyesuaian stok karena bahan rusak atau opname, dengan alasan wajib).
-3. Fitur Opsional 4 (Laporan jam ramai: jumlah pesanan per jam)
+
+| No | Fitur | Keterangan |
+|---|---|---|
+| 1 | Fitur Opsional 1 (O1) | Ukuran Reguler dan Large untuk kategori Minuman |
+| 2 | Fitur Opsional 3 (O3) | Penyesuaian stok karena bahan rusak atau opname, dengan alasan wajib |
+| 3 | Fitur Opsional 4 (O4) | Laporan jam ramai: jumlah pesanan per jam |
 
 
 ## 9. Belum selesai / keterbatasan
