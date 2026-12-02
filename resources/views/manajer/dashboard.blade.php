@@ -155,6 +155,30 @@
             </p>
         </div>
 
+        <!-- Laporan Jam Ramai (O4) -->
+        <div class="bg-white p-6 rounded-xl border border-gray-200/90 shadow-2xs">
+            <h2 class="text-base font-bold text-gray-900">Laporan Jam Ramai</h2>
+            <p class="text-xs text-gray-500 mt-0.5">Jumlah pesanan per jam pada rentang tanggal di atas (pesanan dibatalkan tidak dihitung).</p>
+
+            <div class="mt-4 space-y-2">
+                @forelse ($jamRamai->where('jumlah', '>', 0) as $j)
+                    <div class="flex items-center gap-3 text-xs">
+                        <span class="w-28 font-semibold text-gray-700">{{ sprintf('%02d.00 - %02d.59', $j->jam, $j->jam) }}</span>
+                        <div class="flex-1 bg-gray-100 rounded-full h-2.5">
+                            <div class="h-2.5 rounded-full {{ $j->jumlah === $puncak ? 'bg-gray-900' : 'bg-gray-400' }}"
+                                style="width: {{ $puncak > 0 ? round($j->jumlah / $puncak * 100) : 0 }}%"></div>
+                        </div>
+                        <span class="w-24 text-right font-semibold text-gray-900">{{ $j->jumlah }} pesanan</span>
+                        @if ($j->jumlah === $puncak)
+                            <span class="bg-amber-100 text-amber-700 text-[11px] font-semibold px-2 py-0.5 rounded-full">Paling ramai</span>
+                        @endif
+                    </div>
+                @empty
+                    <p class="text-xs text-gray-400">Belum ada pesanan pada rentang tanggal ini.</p>
+                @endforelse
+            </div>
+        </div>
+
         <!-- Section 2: Bahan Menipis -->
         <div class="bg-white p-6 rounded-xl border border-gray-200/90 shadow-2xs">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">

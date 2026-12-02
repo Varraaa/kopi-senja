@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Bahan;
 use App\Models\ItemPesanan;
 use App\Models\Menu;
+use App\Models\Pesanan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -52,6 +53,21 @@ class DashboardController extends Controller
         // Total porsi dan total pendapatan pada periode terpilih
         $totalPorsi      = $laporanPenjualan->sum('total_terjual');
         $totalPendapatan = $laporanPenjualan->sum('total_pendapatan');
+
+        // O4: jumlah pesanan per jam (0-23) pada rentang tanggal yang sama; pesanan dibatalkan tidak dihitung
+        $perJam = Pesanan::query()
+            ->whereBetween(DB::raw('DATE(dibuatPada)'), [$tanggalMulai, $tanggalSelesai])
+            ->whereNull('dibatalkanPada')
+            ->selectRaw('HOUR(dibuatPada) as jam, COUNT(*) as jumlah')
+            ->groupBy('jam')
+            ->pluck('jumlah', 'jam');
+
+        // Lengkapi 24 jam supaya jam tanpa pesanan bernilai 0
+        $jamRamai = collect(range(0, 23))->map(fn ($j) => (object) [
+            'jam'    => $j,
+            'jumlah' => (int) ($perJam[$j] ?? 0),
+        ]);
+        $puncak = $jamRamai->max('jumlah');   // jumlah pesanan pada jam paling ramai
 
         // 3. Ambil daftar bahan baku yang stoknya sama atau di bawah batas minimum
         $bahanMenipis = Bahan::whereColumn('stok', '<=', 'batasMinimum')
@@ -110,7 +126,9 @@ class DashboardController extends Controller
             'marginRataRata',
             'terakhirSinkron',
             'tanggalMulai',
-            'tanggalSelesai'
+            'tanggalSelesai',
+            'jamRamai',
+            'puncak'
         ));
     }
 }
