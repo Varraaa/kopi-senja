@@ -8,9 +8,9 @@ class Bahan extends Model
 {
     protected $table = 'bahan';
     protected $primaryKey = 'id_bahan';
-    public $timestamps = false;
+    public $timestamps = false; //jangan kelola kolom waktu otomatis
 
-    protected $fillable = [
+    protected $fillable = [ //daftar kolom yang boleh diisi secara banyak sekaligus lewat create() atau update()
         'nama',
         'satuanDasar',
         'stok',

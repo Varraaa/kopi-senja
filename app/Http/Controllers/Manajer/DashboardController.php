@@ -64,14 +64,14 @@ class DashboardController extends Controller
         $semuaMenu = Menu::with(['resep.bahan'])
             ->whereHas('resep')
             ->orderBy('nama')
-            ->get();
+            ->get(); // ambil hasil yang cocok dari database
 
         $analisisMenu = $semuaMenu->map(function ($menu) {
             // Hitung modal (HPP) dari seluruh takaran resep * harga satuan bahan
             $hpp = $menu->resep->sum(function ($item) {
                 return $item->bahan
                     ? ($item->takaran * $item->bahan->hargaPerSatuanDasar)
-                    : 0;
+                    : 0; // data bahan tidak ada dihitung 0
             });
 
             $margin = $menu->hargaJual - $hpp;

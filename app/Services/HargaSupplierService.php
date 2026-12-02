@@ -31,7 +31,7 @@ class HargaSupplierService
         try {
             $respons = Http::acceptJson()
                 ->timeout(config('services.supplier.timeout'))
-                ->withHeaders([config('services.supplier.header') => $key])
+                ->withHeaders([config('services.supplier.header') => $key]) // API key di header
                 ->retry(2, 200, fn ($e) => $e instanceof ConnectionException, throw: false)
                 ->get($url . '/harga-bahan');
         } catch (\Throwable $e) {
