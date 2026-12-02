@@ -149,6 +149,11 @@ Aturan lain yang dikerjakan di web: Kasir dan Manajer dapat login, logout, dan m
 | O4 | Laporan jam ramai | **Ya**. Dashboard Manajer, bagian "Laporan Jam Ramai", mengikuti filter tanggal yang sama. Uji: buat beberapa pesanan lalu cek jumlah per jam dan penanda "Paling ramai"; batalkan satu pesanan, jumlah jamnya berkurang. |
 | O5 | Reset password lewat email | Tidak |
 
+## Pengerjaan Lanjutan Setelah Kulminasi
+1. Fitur Opsional 1 (Ukuran Reguler dan Large untuk kategori Minuman).
+2. Fitur Opsional 3 (Penyesuaian stok karena bahan rusak atau opname, dengan alasan wajib).
+3. Fitur Opsional 4 (Laporan jam ramai: jumlah pesanan per jam)
+
 
 ## 9. Belum selesai / keterbatasan
 
