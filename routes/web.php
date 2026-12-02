@@ -84,5 +84,7 @@ Route::middleware('auth')->group(function () {
         // Reset Password Pelanggan
         Route::get('/reset-pelanggan', [ResetPelangganController::class, 'index'])->name('reset-pelanggan.index');
         Route::patch('/reset-pelanggan/{user}/reset', [ResetPelangganController::class, 'reset'])->name('reset-pelanggan.reset');
+        // O5: staf mengisi email pelanggan
+        Route::patch('/reset-pelanggan/{user}/email', [ResetPelangganController::class, 'ubahEmail'])->name('reset-pelanggan.email');
     });
 });
