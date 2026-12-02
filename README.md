@@ -154,7 +154,6 @@ Aturan lain yang dikerjakan di web: Kasir dan Manajer dapat login, logout, dan m
 
 - **APK Android dan REST API untuk Pelanggan tidak sempat diimplementasikan**, sehingga butir 12, 13, dan 14 tidak saya klaim. Folder `/apk` belum berisi berkas APK karena aplikasi Android Pelanggan tidak sempat diimplementasikan.
 - Fitur opsional O5 tidak diimplementasikan karena aplikasi mobile Pelanggan tidak dibuat.
-- Laporan penjualan per menu memakai harga item sebelum diskon (termasuk tambahan Large).
 
 
 ## 10. Referensi dan bantuan
