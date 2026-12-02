@@ -14,6 +14,7 @@ class ItemPesanan extends Model
         'id_pesanan',
         'id_menu',
         'jumlahPorsi',
+        'ukuran', 
         'hargaJualSaatPesan'
     ];
 

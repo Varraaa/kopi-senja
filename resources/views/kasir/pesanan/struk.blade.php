@@ -46,7 +46,7 @@
                 <div class="border-t border-dashed border-gray-300 pt-3 space-y-1.5">
                     @foreach ($pesanan->items as $it)
                         <div class="flex justify-between">
-                            <span>{{ $it->menu->nama ?? 'Menu' }} (x{{ $it->jumlahPorsi }})</span>
+                            <span>{{ $it->menu->nama ?? 'Menu' }}@if ($it->ukuran === 'Large') (Large)@endif (x{{ $it->jumlahPorsi }})</span>
                             <span>Rp{{ number_format($it->hitungSubtotalItem(), 0, ',', '.') }}</span>
                         </div>
                     @endforeach

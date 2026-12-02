@@ -69,6 +69,7 @@ class PesananController extends Controller
             'items'           => ['required', 'array', 'min:1'],
             'items.*.id_menu' => ['required', 'integer', 'exists:menu,id_menu'], //menu harus ada
             'items.*.qty'     => ['required', 'integer', 'min:1'],
+            'items.*.ukuran' => ['nullable', 'in:Reguler,Large'],   // ukuran porsi opsional
         ]);
 
         // Jalankan pembuatan pesanan & pemotongan stok melalui PesananService (butir inti 4)

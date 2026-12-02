@@ -9,6 +9,7 @@ use App\Models\Pesanan;
 use App\Models\PesananBahan;
 use App\Models\User;
 use App\Support\HappyHour;
+use App\Support\UkuranMinuman;
 use Illuminate\Support\Facades\DB;
 
 class PesananService
@@ -54,17 +55,32 @@ class PesananService
                     ];
                 }
 
-                // Hitung subtotal (butir inti 7)
-                $subtotal += $menu->hargaJual * $item['qty'];
+                // O1: ukuran porsi (default Reguler). Large hanya untuk kategori Minuman.
+                $ukuran = $item['ukuran'] ?? UkuranMinuman::REGULER;
+
+                if ($ukuran === UkuranMinuman::LARGE && $menu->kategori !== HappyHour::KATEGORI) {
+                    return [
+                        'sukses' => false,
+                        'kode'   => 'UKURAN_TIDAK_VALID',
+                        'pesan'  => 'Ukuran Large hanya tersedia untuk kategori Minuman.',
+                        'kurang' => [],
+                    ];
+                }
+
+                // Harga satu porsi sudah termasuk tambahan Large (+Rp5.000)
+                $hargaItem = UkuranMinuman::harga($menu->hargaJual, $ukuran);
+                $subtotal += $hargaItem * $item['qty'];
 
                 if ($menu->kategori === HappyHour::KATEGORI) {
-                    $subtotalMinuman += $menu->hargaJual * $item['qty'];
+                    $subtotalMinuman += $hargaItem * $item['qty'];   // diskon O2 dihitung dari harga item termasuk ukuran
                 }
 
                 // Menjumlahkan kebutuhan setiap bahan baku dari semua item pesanan (butir inti 4)
                 foreach ($menu->resep as $resep) {
                     $idBahan = $resep->id_bahan;
-                    $kebutuhanBahan[$idBahan] = ($kebutuhanBahan[$idBahan] ?? 0) + ($resep->takaran * $item['qty']);
+                    // g/ml x 1,5 untuk Large; pcs tetap
+                    $takaran = UkuranMinuman::takaran($resep->takaran, $resep->bahan?->satuanDasar, $ukuran);
+                    $kebutuhanBahan[$idBahan] = ($kebutuhanBahan[$idBahan] ?? 0) + ($takaran * $item['qty']);
                 }
             }
 
@@ -125,12 +141,15 @@ class PesananService
             foreach ($items as $item) {
                 $menu = $menus->get($item['id_menu']);
 
+                $ukuran = $item['ukuran'] ?? UkuranMinuman::REGULER;
+
                 // (butir inti 7)
                 ItemPesanan::create([
                     'id_pesanan'         => $pesanan->id_pesanan,
                     'id_menu'            => $menu->id_menu,
                     'jumlahPorsi'        => $item['qty'],
-                    'hargaJualSaatPesan' => $menu->hargaJual,
+                    'ukuran'             => $ukuran,
+                    'hargaJualSaatPesan' => UkuranMinuman::harga($menu->hargaJual, $ukuran),   // snapshot sudah +5.000
                 ]);
             }
 

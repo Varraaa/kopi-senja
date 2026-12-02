@@ -223,7 +223,7 @@
                                     <div
                                         class="flex items-center justify-between text-xs pb-2 border-b border-gray-100 last:border-0 last:pb-0">
                                         <div>
-                                            <p class="font-bold text-gray-900">{{ $it->menu->nama ?? 'Menu' }}</p>
+                                            <p class="font-bold text-gray-900">{{ $it->menu->nama ?? 'Menu' }}@if ($it->ukuran === 'Large') (Large)@endif</p>
                                             <p class="text-[11px] text-gray-400">{{ $it->jumlahPorsi }}x @
                                                 Rp{{ number_format($it->hargaJualSaatPesan, 0, ',', '.') }}</p>
                                         </div>

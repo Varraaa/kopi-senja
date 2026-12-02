@@ -78,6 +78,13 @@
                             </div>
 
                             <div class="mt-4">
+                                @if ($menu->bisa_dipesan && $menu->kategori === 'Minuman')
+                                    <select id="ukuran-{{ $menu->id_menu }}"
+                                        class="w-full mb-2 px-2 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-xl">
+                                        <option value="Reguler">Reguler</option>
+                                        <option value="Large">Large (+Rp5.000)</option>
+                                    </select>
+                                @endif
                                 @if ($menu->bisa_dipesan)
                                     <button type="button"
                                         onclick="tambahItem({{ $menu->id_menu }}, {{ \Illuminate\Support\Js::from($menu->nama) }}, {{ $menu->hargaJual }}, {{ \Illuminate\Support\Js::from($menu->kategori) }})"
@@ -230,14 +237,18 @@
 
     <script>
         const masterMenus = @json($menuJs);
+        const TAMBAHAN_LARGE = @json(\App\Support\UkuranMinuman::TAMBAHAN_HARGA);   // O1
         let keranjang = {};
+
+        // Pulihkan keranjang bila form dikembalikan karena error validasi
         (@json(old('items', []))).forEach(i => {
-            if (masterMenus[i.id_menu]) keranjang[i.id_menu] = {
-                id: +i.id_menu,
-                nama: masterMenus[i.id_menu].nama,
-                harga: +masterMenus[i.id_menu].hargaJual,
-                kategori: masterMenus[i.id_menu].kategori,
-                qty: +i.qty
+            const m = masterMenus[i.id_menu];
+            if (!m) return;
+            const ukuran = i.ukuran === 'Large' ? 'Large' : 'Reguler';
+            const key = i.id_menu + '_' + ukuran;
+            keranjang[key] = {
+                key, id: +i.id_menu, nama: m.nama, ukuran, kategori: m.kategori, qty: +i.qty,
+                harga: +m.hargaJual + (ukuran === 'Large' ? TAMBAHAN_LARGE : 0)
             };
         });
 
@@ -247,20 +258,21 @@
         const HAPPY_HOUR = @json($happyHour);
 
         function tambahItem(id, nama, harga, kategori) {
-            keranjang[id] ? keranjang[id].qty++ : keranjang[id] = {
-                id,
-                nama,
-                harga: +harga,
-                kategori,
-                qty: 1
+            // Baca ukuran dari dropdown kartu (menu Makanan tidak punya dropdown -> Reguler)
+            const ukuran = document.getElementById('ukuran-' + id)?.value === 'Large' ? 'Large' : 'Reguler';
+            const key = id + '_' + ukuran;
+            if (keranjang[key]) keranjang[key].qty++;
+            else keranjang[key] = {
+                key, id, nama, ukuran, kategori, qty: 1,
+                harga: +harga + (ukuran === 'Large' ? TAMBAHAN_LARGE : 0)
             };
             render();
         }
 
-        function ubahQty(id, d) {
-            if (!keranjang[id]) return;
-            keranjang[id].qty += d;
-            if (keranjang[id].qty <= 0) delete keranjang[id];
+        function ubahQty(key, d) {
+            if (!keranjang[key]) return;
+            keranjang[key].qty += d;
+            if (keranjang[key].qty <= 0) delete keranjang[key];
             render();
         }
 
@@ -275,22 +287,22 @@
                     sub += it.harga * it.qty;
                     if (it.kategori === 'Minuman') subMinuman += it.harga * it.qty;
                     return `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-gray-50 border border-gray-200/80">
-            <div class="min-w-0 flex-1"><p class="text-xs font-bold text-gray-900 truncate">${it.nama}</p><p class="text-[11px] text-gray-500">${rp(it.harga)} &times; ${it.qty}</p></div>
+            <div class="min-w-0 flex-1"><p class="text-xs font-bold text-gray-900 truncate">${it.nama}${it.ukuran === 'Large' ? ' <span class="text-[10px] font-semibold text-amber-600">(Large)</span>' : ''}</p><p class="text-[11px] text-gray-500">${rp(it.harga)} &times; ${it.qty}</p></div>
             <div class="flex items-center gap-2 shrink-0">
                 <span class="text-xs font-bold text-gray-900">${rp(it.harga * it.qty)}</span>
                 <div class="inline-flex items-center bg-white border border-gray-200 rounded-lg text-xs">
-                    <button type="button" onclick="ubahQty(${it.id},-1)" class="px-2 py-0.5 font-bold hover:bg-gray-100 cursor-pointer">&minus;</button>
+                    <button type="button" onclick="ubahQty('${it.key}',-1)" class="px-2 py-0.5 font-bold hover:bg-gray-100 cursor-pointer">&minus;</button>
                     <span class="px-1.5 font-semibold">${it.qty}</span>
-                    <button type="button" onclick="ubahQty(${it.id},1)" class="px-2 py-0.5 font-bold hover:bg-gray-100 cursor-pointer">+</button>
+                    <button type="button" onclick="ubahQty('${it.key}',1)" class="px-2 py-0.5 font-bold hover:bg-gray-100 cursor-pointer">+</button>
                 </div>
-                <button type="button" onclick="delete keranjang[${it.id}];render()" class="text-gray-400 hover:text-red-600 text-xs px-1 cursor-pointer">&times;</button>
+                <button type="button" onclick="delete keranjang['${it.key}'];render()" class="text-gray-400 hover:text-red-600 text-xs px-1 cursor-pointer">&times;</button>
             </div>
         </div>`;
                 }).join('') :
                 `<div class="rounded-xl border border-dashed border-gray-200 p-5 text-center text-xs text-gray-400">Belum ada menu dipilih.</div>`;
 
             document.getElementById('hiddenKeranjang').innerHTML = items.map((it, idx) =>
-                `<input type="hidden" name="items[${idx}][id_menu]" value="${it.id}"><input type="hidden" name="items[${idx}][qty]" value="${it.qty}">`
+                `<input type="hidden" name="items[${idx}][id_menu]" value="${it.id}"><input type="hidden" name="items[${idx}][qty]" value="${it.qty}"><input type="hidden" name="items[${idx}][ukuran]" value="${it.ukuran}">`
             ).join('');
 
             // Service dan pajak dihitung dari subtotal setelah diskon
