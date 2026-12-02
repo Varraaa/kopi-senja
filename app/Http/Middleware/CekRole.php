@@ -17,10 +17,10 @@ class CekRole
     {
         $user = $request->user();
 
-        // Pastikan sesi login aktif
+        // pastikan sesi login aktif
         if (!$user) {
             return redirect()->route('login')
-                ->with('error', 'Silakan login terlebih dahulu.');
+            ->with('error', 'Silahkan login terlebih dahulu');
         }
 
         // Pastikan role pengguna termasuk dalam role yang diizinkan
@@ -31,9 +31,8 @@ class CekRole
         // Paksa ganti password jika flag mustChangePassword aktif
         if ($user->mustChangePassword && !$request->routeIs('password.change*') && !$request->routeIs('logout')) {
             return redirect()->route('password.change.form')
-                ->with('warning', 'Demi keamanan, silakan ganti password default Anda terlebih dahulu.');
+                ->with('warning', 'Anda harus mengganti password terlebih dahulu'); 
         }
-
         return $next($request);
     }
 }

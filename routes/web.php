@@ -7,6 +7,7 @@ use App\Http\Controllers\Kasir\ResetPelangganController;
 use App\Http\Controllers\Manajer\BahanController;
 use App\Http\Controllers\Manajer\DashboardController;
 use App\Http\Controllers\Manajer\MenuController;
+use App\Http\Controllers\Manajer\PenyesuaianStokController;
 use App\Http\Controllers\Manajer\StokMasukController;
 use App\Http\Controllers\Manajer\SupplierController;
 use Illuminate\Support\Facades\Auth;
@@ -62,6 +63,10 @@ Route::middleware('auth')->group(function () {
         // Stok Masuk
         Route::get('/stok-masuk', [StokMasukController::class, 'index'])->name('stok-masuk.index');
         Route::post('/stok-masuk', [StokMasukController::class, 'store'])->name('stok-masuk.store');
+
+        // O3: Penyesuaian stok (rusak / opname)
+        Route::get('/penyesuaian-stok', [PenyesuaianStokController::class, 'index'])->name('penyesuaian-stok.index');
+        Route::post('/penyesuaian-stok', [PenyesuaianStokController::class, 'store'])->name('penyesuaian-stok.store');
     });
 
     // Area Kasir
