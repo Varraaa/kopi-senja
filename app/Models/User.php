@@ -22,7 +22,6 @@ class User extends Authenticatable
         'role',
         'username',
         'nomorHp',
-        'email',                // O5
         'password',
         'mustChangePassword',
     ];

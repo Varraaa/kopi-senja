@@ -51,22 +51,13 @@ php artisan key:generate
    DB_PASSWORD=(password MySQL)
    APP_TIMEZONE=Asia/Jakarta
    ```
-3. Isi alamat layanan supplier, API key, dan konfigurasi Mailpit di .env:
+3. Isi alamat layanan supplier dan API key di .env:
     ```
     SUPPLIER_BASE_URL=(alamat layanan dari soal)
     SUPPLIER_API_KEY=(API key dari soal)
     SUPPLIER_API_KEY_HEADER=X-API-Key
     SUPPLIER_TIMEOUT=5
-
-    MAIL_MAILER=smtp
-    MAIL_HOST=127.0.0.1
-    MAIL_PORT=1025
-    MAIL_USERNAME=null
-    MAIL_PASSWORD=null
-    MAIL_FROM_ADDRESS="noreply@kedaisenja.test"
-    MAIL_FROM_NAME="Kedai Kopi Senja"
    ```
-   Untuk menguji pengiriman email lokal (O5), unduh Mailpit dari `github.com/axllent/mailpit/releases` lalu jalankan perintah `mailpit` (SMTP aktif di port `1025`, kotak masuk dapat dibuka di `http://localhost:8025`).
 4. Jalankan berurutan
     ```
    php artisan migrate:fresh                       # membuat semua tabel
@@ -155,13 +146,13 @@ Aturan lain yang dikerjakan di web: Kasir dan Manajer dapat login, logout, dan m
 | O2 | Promo happy hour | **Ya**. Uji: pada pukul 14.00 sampai sebelum 16.00 WIB, buat pesanan berisi Minuman di Buat Pesanan; baris "Diskon Happy Hour" muncul di pratinjau, struk, dan antrean. Contoh 2 Latte + 1 Kentang Goreng: subtotal Rp81.000, diskon Rp11.200, service Rp3.490, pajak Rp7.329, total Rp80.619. Di luar jam itu tanpa diskon, total Rp93.555 |
 | O3 | Penyesuaian stok (rusak/opname) | **Ya**. Menu **Penyesuaian Stok** khusus Manajer (`/manajer/penyesuaian-stok`). Uji: catat bahan rusak (stok berkurang), lalu stok opname (stok diganti hasil hitung fisik). Alasan wajib: bila kosong ditolak; jumlah rusak melebihi stok juga ditolak. Semua tercatat di riwayat. |
 | O4 | Laporan jam ramai | **Ya**. Dashboard Manajer, bagian "Laporan Jam Ramai", mengikuti filter tanggal yang sama. Uji: buat beberapa pesanan lalu cek jumlah per jam dan penanda "Paling ramai"; batalkan satu pesanan, jumlah jamnya berkurang. |
-| O5 | Reset password lewat email | **Ya (sisi server)**. APK Pelanggan tidak dikerjakan, sehingga yang tersedia: Kasir mengisi/mengosongkan email pelanggan di Reset Password Pelanggan, serta `POST /api/lupa-password` dan `POST /api/reset-password`. Uji: isi email akun 081234567890, jalankan `mailpit`, kirim `POST /api/lupa-password` lewat Postman/curl dengan body `{"email":"..."}`, lihat kode 6 digit di `http://localhost:8025`, lalu `POST /api/reset-password` dengan `email`, `kode`, `password`, `password_confirmation`. Kode berlaku 15 menit dan sekali pakai; akun tanpa email tetap bisa login dan direset Kasir. |
+| O5 | Reset password lewat email | Tidak |
 
 
 ## 9. Belum selesai / keterbatasan
 
-- **APK Android dan REST API pemesanan untuk Pelanggan tidak sempat diimplementasikan**, sehingga butir 12, 13, dan 14 tidak saya klaim. Folder `/apk` belum berisi berkas APK karena aplikasi Android Pelanggan tidak sempat diimplementasikan.
-- Untuk **O5**, karena APK tidak dikerjakan, alur reset password lewat email hanya tersedia di sisi server (input email oleh Kasir + endpoint API + Mailpit) dan diuji melalui Postman/curl.
+- **APK Android dan REST API untuk Pelanggan tidak sempat diimplementasikan**, sehingga butir 12, 13, dan 14 tidak saya klaim. Folder `/apk` belum berisi berkas APK karena aplikasi Android Pelanggan tidak sempat diimplementasikan.
+- Fitur opsional O5 tidak diimplementasikan karena aplikasi mobile Pelanggan tidak dibuat.
 - Laporan penjualan per menu memakai harga normal (sebelum diskon happy hour).
 
 

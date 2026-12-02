@@ -132,26 +132,6 @@
                     </div>
                 </div>
 
-                <!-- O5: email pelanggan (opsional) -->
-                <form action="{{ route('kasir.reset-pelanggan.email', $pelanggan->id_user) }}" method="POST"
-                    class="flex flex-col sm:flex-row sm:items-end gap-2">
-                    @csrf
-                    @method('PATCH')
-                    <div class="flex-1">
-                        <label class="block text-[10px] font-semibold tracking-wider text-gray-400 uppercase mb-1">Email (opsional)</label>
-                        <input type="email" name="email" value="{{ old('email', $pelanggan->email) }}"
-                            placeholder="Kosongkan bila pelanggan tidak punya email"
-                            class="w-full px-3.5 py-2 text-xs bg-gray-50 border border-gray-200 rounded-xl">
-                        @error('email')
-                            <p class="text-[11px] text-red-600 mt-1">{{ $message }}</p>
-                        @enderror
-                    </div>
-                    <button type="submit"
-                        class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-semibold rounded-xl cursor-pointer">
-                        Simpan Email
-                    </button>
-                </form>
-
                 <!-- Footer Card & Button Reset -->
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
                     <p class="text-xs text-gray-500">Hanya lakukan reset atas permintaan langsung pelanggan yang

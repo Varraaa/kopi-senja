@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rule;
 
 class ResetPelangganController extends Controller
 {
@@ -71,24 +70,5 @@ class ResetPelangganController extends Controller
                 'nomor_hp' => $user->nomorHp,
                 'password' => $passwordSementara,
             ]);
-    }
-
-    // O5: staf menambah/mengubah email pelanggan (boleh dikosongkan)
-    public function ubahEmail(Request $request, User $user)
-    {
-        if (strtolower($user->role) !== 'pelanggan') {
-            return back()->with('error', 'Email hanya dapat diatur untuk akun Pelanggan.');
-        }
-
-        $data = $request->validate([
-            'email' => ['nullable', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id_user, 'id_user')],
-        ], [
-            'email.email'  => 'Format email tidak valid.',
-            'email.unique' => 'Email sudah dipakai akun lain.',
-        ]);
-
-        $user->update(['email' => $data['email'] ?: null]);   // kosong -> NULL
-
-        return back()->with('success', 'Email pelanggan berhasil disimpan.');
     }
 }
